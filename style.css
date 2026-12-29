@@ -105,9 +105,9 @@ h2{font-size:21px;letter-spacing:-.01em;margin-bottom:14px}
 .unbox{height:calc(100vh + 90vh);height:calc(100svh + 90vh);margin-bottom:26px}
 .stage{position:sticky;top:76px;height:calc(100vh - 90px);height:calc(100svh - 90px);min-height:420px;max-height:760px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;border-radius:24px;color:#fff;overflow:hidden;isolation:isolate;
   --gx:73%;--gy:48%;background:radial-gradient(ellipse 50% 86% at var(--gx) var(--gy),#ffe88f 0,#ffcb52 30%,#ff9a5a 54%,#e8659a 74%,#6a4be0 94%,#1f3fd6 118%) #1f3fd6}
-.rays{position:absolute;z-index:-2;left:var(--gx);top:var(--gy);width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;background:repeating-conic-gradient(#fff 0 9deg,transparent 9deg 24deg);opacity:.2;-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);animation:spin 90s linear infinite}
+.rays{position:absolute;z-index:-2;left:var(--gx);top:var(--gy);width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;background:repeating-conic-gradient(#fff 0 9deg,transparent 9deg 24deg);opacity:.2;-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%)}
 .paws{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.paws svg{position:absolute;fill:#fff;stroke:none;opacity:.42;translate:0 calc(var(--p,0)*var(--m)*1px);animation:sway 6s ease-in-out infinite alternate}
+.paws svg{position:absolute;fill:#fff;stroke:none;opacity:.42}
 .off .rays,.off .paws svg,.off .bob{animation-play-state:paused}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sway{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
@@ -125,7 +125,6 @@ h2{font-size:21px;letter-spacing:-.01em;margin-bottom:14px}
 .part .halo{fill:#fff;opacity:0;stroke:none;transition:opacity .2s}
 .part:hover .halo,.part:focus-visible .halo,.part.on .halo{opacity:.2}
 #box:focus-visible rect:first-child{stroke:#fff;stroke-width:4}
-.bob{animation:bob 3.4s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
 #title{scroll-margin-top:84px}
 @media(max-width:820px){

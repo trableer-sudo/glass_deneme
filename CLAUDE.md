@@ -33,7 +33,7 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 3. Shopify temasına çevirme: ürün, stok ve ödeme mağazadan gelsin
 
 ## Stil
-Ürün fotoğrafları ve kartları hareket etmez (mağaza sahibi istemedi, 2026-12-29).
+Yalnızca menü hareket eder. Ürün kartları, fotoğraflar ve manşet (kutu sahnesi) kendiliğinden hareket etmez (mağaza sahibi istedi, 2026-12-29). Kutu yalnızca kaydırınca açılır.
 
 `style.css` başındaki `:root`: yazı #14203a, buton #1f3fd6, vurgu #ffcf3f, zemin #d9e4f7. Cam panel `.glass`, 22px köşe. Seçili menü öğesi lacivert.
 
