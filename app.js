@@ -9,29 +9,53 @@ const art={
  halka:'<circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="18"/>',
  eldiven:'<path d="M32 88V58L20 44c-4-6 4-12 9-7l7 8V22c0-8 10-8 10 0v-6c0-8 10-8 10 0v6c0-7 10-7 10 0v8c0-6 9-6 9 1v30L70 88z"/>'};
 const CDN='https://cdn.shopify.com/s/files/1/0972/1462/8124/files/';
-const photo=(p,w)=>pic(p[3])+`<img src="${CDN+p[6]}?width=${w}" alt="${p[0]}" loading="lazy" onerror="this.remove()">`;
+const photo=(p,w)=>pic(p.ikon)+`<img src="${CDN+p.foto}?width=${w}" alt="${p.ad}" loading="lazy" onerror="this.remove()">`;
 const pic=k=>`<svg viewBox="0 0 100 100" style="stroke-width:3.5" aria-hidden="true">${art[k]}</svg>`;
-const P=[["Premium 7 Parçalı Kedi ve Köpek Bakım Seti", 2700, ["Setler"], "kutu", "#ffe08a", "premium-7-parcali-kedi-ve-kopek-bakim-seti", "Gemini_Generated_Image_c7e5084597b2ba55.jpg", 1], ["Premium Köpek Eğitim ve Oyun Seti", 1599, ["Setler", "Oyuncak"], "top", "#bfe9dc", "premium-kopek-egitim-ve-oyun-seti", "Premium_Evcil_Hayvan_Oyun_Seti_1_7b94945d-9806-480c-b308-3e0e7c61dca1.png", 1], ["360 İkili Otomatik Köpek Gezdirme Tasması", 2460, ["Tasma ve Gezdirme"], "tasma", "#d3dcfd", "360-ikili-otomatik-kopek-gezdirme-tasmasi", "Ikidosticintektasma-3.png", 1], ["5 Parça Kedi ve Köpek Banyo, Tüy Bakım ve Tarama Seti", 695, ["Setler"], "kutu", "#ffcbb5", "5-parca-kedi-ve-kopek-banyo-tuy-bakim-ve-tarama-seti", "5_parca_bakim_seti.png", 1], ["3'lü Bakım Fırçası Seti", 240, ["Setler", "Tüy Bakımı"], "firca", "#f9d6e0", "3lu-bakim-fircasi-seti", "EleganSiyahBakimAletleriDuzeni.png", 1], ["Rainbow Play – 3'lü Premium Oyun Topu Seti", 450, ["Setler", "Oyuncak"], "top", "#d5efbc", "rainbow-play-3-lu-premium-oyun-topu-seti", "PetBoxKitRainbowPlayGokkusagiToplari.png", 1], ["Kedi ve Köpek Tıraş Makası Seti – 4 Makas, Metal Tarak ve Özel Çanta", 4499, ["Setler", "Tüy Bakımı"], "makas", "#ffe08a", "kedi-ve-kopek-tiras-makasi-seti-4-makas-metal-tarak-ve-ozel-canta", "Gokkusagi_ve_Siyah_Kuafor_Setleri.png", 1], ["Portatif Seyahat Suluğu", 779, ["Tasma ve Gezdirme"], "suluk", "#bfe9dc", "portatif-seyahat-sulugu", "Gemini_Generated_Image_d60d38ac8acbf2d8_1.jpg", 1], ["LED Işıklı Kedi ve Köpek Tırnak Makası", 895, ["Banyo ve Hijyen"], "makas", "#d3dcfd", "led-isikli-kedi-ve-kopek-tirnak-makasi", "Gemini_Generated_Image_d867800a9def9f0d.jpg", 1], ["Çift Başlıklı Kedi ve Köpek Diş Fırçası", 189, ["Banyo ve Hijyen"], "firca", "#ffcbb5", "cift-baslikli-kedi-ve-kopek-dis-fircasi", "Krem_zeminde_mavi_pet_dis_fircasi-1.png", 1], ["Kedi Köpek Kıtık Açıcı Tarak", 210, ["Tüy Bakımı"], "tarak", "#f9d6e0", "kedi-kopek-kitik-acici-tarak", "Mavi_Sapli_Metal_Tuy_Taragi.png", 1], ["Active Stick – Premium Eğitim ve Çiğneme Oyuncağı", 650, ["Oyuncak"], "top", "#d5efbc", "active-stick-kopek-egitim-cigneme-oyuncagi", "RenkliKopekEgitimOyuncagiveEvcilDostlar_1.png", 1], ["Chew Ring – Premium Dokulu Çiğneme Halkası", 629, ["Oyuncak"], "halka", "#ffe08a", "chew-ring-premium-dokulu-cigneme-halkasi", "KahverengiDokuluKopekCignemeHalkasi.png", 1], ["Kedi ve Köpek Kıtık Açıcı", 759, ["Tüy Bakımı"], "tarak", "#bfe9dc", "kedi-ve-kopek-kitik-acici", "Yesil_evcil_hayvan_tuy_acma_taragi-2.png", 1], ["Kendini Temizleyen Kedi ve Köpek Tüy Tarağı", 589, ["Tüy Bakımı"], "firca", "#d3dcfd", "kendini-temizleyen-kedi-ve-kopek-tuy-taragi", "Pistachio_Yesili_PetBoxKit_Tuy_Fircasi-4.png", 1], ["Ölü Tüy Toplayıcı Bakım Fırçası", 350, ["Tüy Bakımı"], "firca", "#ffcbb5", "olu-tuy-toplayici-bakim-fircasi", "Gemini_Generated_Image_6e3je66e3je66e3j_1_6f4f0bc9-d7ea-44f7-9a88-0ddcce64dab7.jpg", 1], ["Pire Tasması", 366, ["Tasma ve Gezdirme"], "halka", "#f9d6e0", "pire-tasmasi", "Gemini_Generated_Image_9933ce3a69aface0_2.jpg", 1], ["Şampuan Hazneli Silikon Kedi ve Köpek Banyo Fırçası", 179, ["Banyo ve Hijyen"], "firca", "#d5efbc", "sampuan-hazneli-silikon-kedi-kopek-banyo-fircasi", "GulumseyenTurkuazSilikonFirca.png", 1], ["Tüy Toplama Eldiveni", 190, ["Tüy Bakımı"], "eldiven", "#ffe08a", "kedi-kopek-tuy-toplama-eldiveni", "Siyah_Pet_Tuyu_Temizleme_Eldiveni.png", 1], ["Bakım Seti", 1799, ["Setler"], "kutu", "#bfe9dc", "bakim-seti", "PetBoxKit_Premium_Evcil_Hayvan_Bakim_Seti.png", 0], ["İlk Yardım Seti", 1299, ["Setler"], "kutu", "#d3dcfd", "tirnak-bakim-seti", "aidkit.png", 0], ["Kıtık Açıcı Fırça", 599, ["Tüy Bakımı"], "firca", "#ffcbb5", "kedi-kopek-kitik-acici-firca", "Yesil_Turuncu_Evcil_Hayvan_Taragi.png", 0], ["Premium Paslanmaz Çelik Kedi ve Köpek Tarağı", 349, ["Tüy Bakımı"], "tarak", "#f9d6e0", "metal-bakim-taragi", "Sade_Metalik_Tuy_Bakim_Taragi.png", 0], ["Seyahat Seti", 1499, ["Setler"], "kutu", "#d5efbc", "kitik-acici-set", "Premium_Yesil_Evcil_Hayvan_Bakim_Seti-5.png", 0], ["Tarama Seti", 1199, ["Setler"], "tarak", "#ffe08a", "tarak-seti", "PetBoxKit_Evcil_Bakim_Seti.png", 0]];
-const C=[['Tüm Ürünler','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['Setler','M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10'],['Tüy Bakımı','M4 7h16v4H4zM6 11v7M10 11v7M14 11v7M18 11v7'],['Banyo ve Hijyen','M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z'],['Oyuncak','M12 3a9 9 0 100 18 9 9 0 000-18zM5 7c5 2 5 8 0 10M19 7c-5 2-5 8 0 10'],['Tasma ve Gezdirme','M12 4a7 7 0 100 14 7 7 0 000-14zM12 18v3']];
-const $=s=>document.querySelector(s), B=document.body, tl=n=>n.toLocaleString('tr-TR')+' TL', cart={};
-let cat=C[0][0];
-const inCat=c=>P.filter(p=>c===C[0][0]||p[2].includes(c));
-$('#nav').innerHTML=C.map(([n,d])=>`<button class="item" type="button" data-cat="${n}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}<span class="n">${inCat(n).length}</span></button>`).join('');
+const ico=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const $=s=>document.querySelector(s), B=document.body, tl=n=>n.toLocaleString('tr-TR')+' TL';
+const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+// Sepet tarayıcıda saklanır (ürün id'si → adet); silinen ürünler sessizce düşer
+const KEY='pbk-sepet';
+const load=()=>{try{const c=JSON.parse(localStorage.getItem(KEY))||{};for(const k in c) if(!byId[k]||!(c[k]>0)) delete c[k];return c;}catch{return {};}};
+let cart=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart));}catch{}};
+// Menü: her başlığın ve alt başlığın bir yolu var ("Köpek/Tüy Bakımı"), adres çubuğunda #yol olarak tutulur
+MENU.forEach(m=>{m.yol=m.ad; if(m.alt){m.alt.forEach(a=>a.yol=m.ad+'/'+a.ad); m.f??={veya:m.alt.map(a=>a.f)};}});
+const fits=(p,f)=>f.veya?f.veya.some(x=>fits(p,x)):(!f.tum||f.tum.every(t=>p.etiket.includes(t)))&&(f.max==null||p.fiyat<=f.max)&&(f.min==null||p.fiyat>=f.min);
+const inNode=n=>PRODUCTS.filter(p=>fits(p,n.f));
+MENU.forEach(m=>{if(m.alt) m.alt=m.alt.filter(a=>inNode(a).length);});
+const nodes=MENU.flatMap(m=>[m,...(m.alt||[])]);
+const find=y=>nodes.find(n=>n.yol===y)||MENU[0];
+const fromHash=()=>{try{return find(decodeURIComponent(location.hash.slice(1)));}catch{return MENU[0];}};
+let cur=fromHash(), sort='oneri';
+const chev='<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+$('#nav').innerHTML=MENU.map((m,i)=>!m.alt?`<button class="item" type="button" data-cat="${m.yol}">${ico(m.ikon)}${m.ad}<span class="n">${inNode(m).length}</span></button>`:
+ `<div class="grp" data-grp="${m.yol}"><button class="item head" type="button" aria-expanded="false" aria-controls="sub${i}">${ico(m.ikon)}${m.ad}${chev}</button>`+
+ `<div class="sub" id="sub${i}"><div>${[{ad:'Tümünü gör',yol:m.yol,f:m.f},...m.alt].map(a=>`<button class="item subi" type="button" data-cat="${a.yol}">${a.ad}<span class="n">${inNode(a).length}</span></button>`).join('')}</div></div></div>`).join('');
+const grps=[...document.querySelectorAll('.grp')];
+function expand(g,on){
+  grps.forEach(x=>{const o=x===g?on:false; x.classList.toggle('on',o); x.querySelector('.head').setAttribute('aria-expanded',o);});
+}
 function draw(){
   const q=$('.search').value.trim().toLocaleLowerCase('tr');
-  const list=inCat(cat).filter(p=>p[0].toLocaleLowerCase('tr').includes(q));
-  $('#title').textContent=cat;
-  document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
-  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" style="background:${p[4]}">${photo(p,500)}</div><div class="body"><h3><a href="https://petboxkit.com/products/${p[5]}" target="_blank" rel="noopener">${p[0]}</a></h3><div class="price">${tl(p[1])}</div><button class="add" type="button" ${p[7]?`data-add="${P.indexOf(p)}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||'<p class="empty">Bu aramada ürün yok. Başka bir kelime dene.</p>';
+  const list=(q?PRODUCTS.filter(p=>p.ad.toLocaleLowerCase('tr').includes(q)):inNode(cur)).slice();
+  const by={oneri:0,artan:(a,b)=>a.fiyat-b.fiyat,azalan:(a,b)=>b.fiyat-a.fiyat}[sort];
+  list.sort((a,b)=>(b.stok-a.stok)||(by?by(a,b):0));
+  $('#title').textContent=q?`“${$('.search').value.trim()}” araması`:cur.yol.replace('/',' › ');
+  $('#found').textContent=list.length?list.length+' ürün':'';
+  document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.cat===cur.yol));
+  grps.forEach(g=>g.classList.toggle('has',!q&&cur.yol.split('/')[0]===g.dataset.grp));
+  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" style="background:${p.renk}">${photo(p,500)}</div><div class="body"><h3><a href="https://petboxkit.com/products/${p.id}" target="_blank" rel="noopener">${p.ad}</a></h3><div class="price">${tl(p.fiyat)}</div><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||'<p class="empty">Bu aramada ürün yok. Başka bir kelime dene.</p>';
 }
 function drawCart(){
-  const ids=Object.keys(cart).filter(i=>cart[i]>0);
+  const ids=Object.keys(cart).filter(i=>cart[i]>0&&byId[i]);
   $('#count').textContent=ids.reduce((s,i)=>s+cart[i],0);
-  const sum=ids.reduce((s,i)=>s+cart[i]*P[i][1],0);
+  const sum=ids.reduce((s,i)=>s+cart[i]*byId[i].fiyat,0);
   $('#total').textContent=tl(sum);
   $('#ship').textContent=!sum?'':sum>=600?'Kargo ücretsiz.':`Ücretsiz kargo için ${tl(600-sum)} daha ekle.`;
   $('#pay').disabled=!ids.length; $('#pay').style.opacity=ids.length?1:.5; $('#pay').textContent='Siparişi tamamla';
-  $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${P[i][0]}<small>${tl(P[i][1])}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||'<p class="empty">Sepetin boş. Bir ürün ekleyerek başla.</p>';
+  $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${byId[i].ad}<small>${tl(byId[i].fiyat)}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||'<p class="empty">Sepetin boş. Bir ürün ekleyerek başla.</p>';
+  save();
 }
 // Sepete uçma: ürün görseli kavis çizerek sepet düğmesine gider, sepet zıplar
 const toList=()=>$('#title').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
@@ -64,12 +88,21 @@ function added(btn){
   clearTimeout(btn.t); btn.t=setTimeout(()=>btn.textContent=btn.dataset.label,1200);
 }
 const shut=()=>B.classList.remove('open','cart-open');
+function select(y){
+  cur=find(y); $('.search').value='';
+  history.replaceState(null,'',cur===MENU[0]?location.pathname+location.search:'#'+encodeURIComponent(cur.yol));
+  draw();
+}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.cat){cat=b.dataset.cat;$('.search').value='';draw();shut();toList();}
-  if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;fly(b);added(b);}
-  if(b.dataset.q){const [i,d]=b.dataset.q.split(',');cart[i]+=+d;drawCart();}
+  if(b.classList.contains('head')){const g=b.closest('.grp');expand(g,!g.classList.contains('on'));}
+  if(b.dataset.cat){select(b.dataset.cat);shut();toList();}
+  if(b.dataset.add&&byId[b.dataset.add]){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;fly(b);added(b);}
+  if(b.dataset.q){const [i,d]=b.dataset.q.split(',');cart[i]=(cart[i]||0)+ +d;if(cart[i]<=0)delete cart[i];drawCart();}
 });
+addEventListener('hashchange',()=>{cur=fromHash();draw();});
+addEventListener('storage',e=>{if(e.key===KEY){cart=load();drawCart();}}); // başka sekmede değişirse
+$('#sort').onchange=e=>{sort=e.target.value;draw();};
 $('.search').oninput=()=>{draw();toList();};
 $('.menu').onclick=()=>B.classList.add('open');
 $('#cartBtn').onclick=()=>B.classList.add('cart-open');
@@ -103,6 +136,7 @@ function endSwipe(e){
   g=null;
 }
 addEventListener('touchend',endSwipe); addEventListener('touchcancel',endSwipe);
+expand(grps.find(g=>g.dataset.grp===cur.yol.split('/')[0]),true);
 draw();drawCart();
 
 // Kutu açılışı: sayfa kaydıkça kapaklar açılır, parçalar sırayla çıkar

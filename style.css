@@ -17,6 +17,20 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .item[aria-pressed=true]{background:var(--ink);color:#fff}
 .n{margin-left:auto;font-size:13px;opacity:.75}
 .info{border-top:1px solid rgba(20,32,58,.15);margin-top:10px;padding:12px 12px 0;font-size:13px;color:var(--muted)}
+/* Açılır menü grupları */
+.grp{display:grid}
+.head .chev{margin-left:auto;width:16px;height:16px;opacity:.6;transition:transform .25s}
+.grp.on .chev{transform:rotate(90deg)}
+.grp.has>.head{background:rgba(31,63,214,.09);font-weight:650}
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.grp.on .sub{grid-template-rows:1fr}
+.sub>div{overflow:hidden;visibility:hidden;display:grid;gap:2px;margin-left:21px;padding-left:10px;border-left:1.5px solid rgba(20,32,58,.14);transition:visibility .28s}
+.grp.on .sub>div{visibility:visible;padding-block:2px 6px}
+.subi{min-height:38px;font-size:14px;gap:8px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;scroll-margin-top:84px}
+.bar h2{margin:0}
+#found{font-size:14px;color:var(--muted)}
+#sort{margin-left:auto;min-height:40px;border-radius:12px;padding:0 12px;font:inherit;font-size:14px;color:var(--ink)}
 
 main{margin-left:calc(var(--w) + var(--gap));padding:var(--gap) 24px 90px;max-width:1240px}
 .top{display:flex;gap:10px;margin-bottom:18px;position:sticky;top:var(--gap);z-index:10}

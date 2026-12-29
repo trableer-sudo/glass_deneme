@@ -5,21 +5,24 @@ www.petboxkit.com ürünleriyle yapılmış, cam menülü satış sitesi görün
 ## Dosyalar
 - `index.html`: sayfa iskeleti ve kutu sahnesinin SVG'si
 - `style.css`: tüm stiller; renkler ve ölçüler `:root` içinde
-- `app.js`: ürün listesi (`P`), kategoriler (`C`), sepet, kaydırma hareketleri, sepete uçma, kutu açılışı (`PARTS`, `paint`)
+- `data.js`: mağaza verisi. Ürünler `PRODUCTS` (id, ad, fiyat, etiket, ikon, renk, foto, stok) ve sol menü `MENU` (başlık, ikon, alt menü, süzgeç `f`). Ürün, fiyat veya menü işi için yalnızca bu dosyayı oku
+- `app.js`: davranış. Bölümler sırayla: çizimler (`art`), menü ve süzme (`fits`, `draw`), sepet (`drawCart`, localStorage anahtarı `pbk-sepet`), tıklamalar (`select`), sepete uçma (`fly`), kaydırma hareketleri, kutu açılışı (`PARTS`, `paint`)
 - `img/`: kutudan çıkan ürünlerin arka planı silinmiş görselleri
 
 Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılır.
 
 ## Hazır olanlar
 - Cam kategori menüsü; telefonda sağa kaydırınca açılır, sola kaydırınca kapanır
-- Arama, kategori süzme, cam sepet paneli, 600 TL ücretsiz kargo hesabı
+- Açılır alt menüler (akordeon, aynı anda bir grup açık), seçili kategori adres çubuğunda `#Köpek/Tüy Bakımı` olarak kalır
+- Tüm ürünlerde arama, fiyata göre sıralama, tükenenler sonda
+- Cam sepet paneli; sepet tarayıcıda saklanır, 600 TL ücretsiz kargo hesabı
 - Sepete uçma efekti
 - Sayfa kaydıkça açılan kutu (Köpek Eğitim ve Oyun Seti) ve hareketli arka plan
 
 ## Bilinmesi gerekenler
 - Fiyat ve stok 2026-12-29'da siteden elle alındı, kendiliğinden güncellenmez
 - Ürün kartı fotoğrafları cdn.shopify.com adresinden yüklenir; yüklenmezse çizim görünür
-- Kategori grupları ve kutudaki parça açıklamaları taslaktır, mağaza sahibi onaylamadı
+- Menü başlıkları, ürün etiketleri ve kutudaki parça açıklamaları taslaktır, mağaza sahibi onaylamadı
 - Ödeme bağlı değil, renk gibi varyant seçimi yok
 
 ## Sıradaki fikirler
@@ -27,8 +30,15 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 2. "Kendi setini oluştur"
 3. Shopify temasına çevirme: ürün, stok ve ödeme mağazadan gelsin
 
-## Çalışma kuralları
-- Türkçe ve kısa yanıt ver, kodu sohbette tekrarlama
-- Mevcut tasarımı ve özellikleri koru, yalnızca ilgili dosyayı oku
+## Stil
+`style.css` başındaki `:root`: yazı #14203a, buton #1f3fd6, vurgu #ffcf3f, zemin #d9e4f7. Cam panel `.glass`, 22px köşe. Seçili menü öğesi lacivert.
+
+## Çalışma kuralları (az token)
+- Yalnızca işle ilgili dosyayı, mümkünse ilgili bölümünü oku (`grep -n` ile yerini bul). Tüm depoyu tarama; `.git`, `node_modules`, `dist`, `build`, önbellek ve log klasörlerine bakma
+- Veri işi `data.js`, görünüm işi `style.css`, davranış işi `app.js`; başka dosyayı açma
+- Çalışan kodu gereksiz yere yeniden yazma veya düzenleme; gereksiz web araştırması, alt ajan ve ekran görüntüsü yok
+- Mevcut tasarımı ve özellikleri koru; güvenlik ve kod kalitesinden ödün verme
+- İş kapsamı dışında, maliyetli bir adım gerekiyorsa önce sor
 - Hareketlerde `prefers-reduced-motion` desteğini koru
-- İş sonunda kısa rapor: yapılanlar, değişen dosyalar, test sonucu, kalan sorunlar
+- Türkçe ve kısa yanıt ver, kodu sohbette tekrarlama, değişikliği doğrudan dosyaya yaz
+- İş sonu raporu en fazla 10 satır: 1) yapılan işlemler 2) değiştirilen dosyalar 3) test sonucu 4) kalan sorunlar
