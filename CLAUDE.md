@@ -17,7 +17,7 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 - Tüm ürünlerde arama, fiyata göre sıralama, tükenenler sonda
 - Cam sepet paneli; sepet tarayıcıda saklanır, 600 TL ücretsiz kargo hesabı
 - Masaüstünde menü simgelere daralır (tercih `pbk-menu` anahtarında saklanır), kapalıyken açma düğmesi hareketlidir
-- Hareketler `style.css` sonundaki "Hareketler" bölümünde: kartlar sırayla belirir, üstüne gelince kalkar ve sepete ekle düğmesi kayarak çıkar, sepet rozeti zıplar, alt menüler kayarak açılır
+- Hareketler `style.css` sonundaki "Hareketler" bölümünde: sepete ekle düğmesi üstüne gelince kayarak çıkar, sepet rozeti zıplar, alt menüler kayarak açılır
 - Sepete uçma efekti
 - Sayfa kaydıkça açılan kutu (Köpek Eğitim ve Oyun Seti) ve hareketli arka plan
 
@@ -33,6 +33,8 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 3. Shopify temasına çevirme: ürün, stok ve ödeme mağazadan gelsin
 
 ## Stil
+Ürün fotoğrafları ve kartları hareket etmez (mağaza sahibi istemedi, 2026-12-29).
+
 `style.css` başındaki `:root`: yazı #14203a, buton #1f3fd6, vurgu #ffcf3f, zemin #d9e4f7. Cam panel `.glass`, 22px köşe. Seçili menü öğesi lacivert.
 
 ## Çalışma kuralları (az token)

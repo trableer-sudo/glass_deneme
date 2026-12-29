@@ -49,7 +49,7 @@ function draw(){
   $('#found').textContent=list.length?list.length+' ürün':'';
   document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.cat===cur.yol));
   grps.forEach(g=>g.classList.toggle('has',!q&&cur.yol.split('/')[0]===g.dataset.grp));
-  $('#grid').innerHTML=list.map((p,k)=>`<article class="card" style="--i:${Math.min(k,12)}"><div class="pic" style="background:${p.renk}">${photo(p,500)}</div><div class="body"><h3><a href="https://petboxkit.com/products/${p.id}" target="_blank" rel="noopener">${p.ad}</a></h3><div class="price">${tl(p.fiyat)}</div><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||'<p class="empty">Bu aramada ürün yok. Başka bir kelime dene.</p>';
+  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" style="background:${p.renk}">${photo(p,500)}</div><div class="body"><h3><a href="https://petboxkit.com/products/${p.id}" target="_blank" rel="noopener">${p.ad}</a></h3><div class="price">${tl(p.fiyat)}</div><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||'<p class="empty">Bu aramada ürün yok. Başka bir kelime dene.</p>';
 }
 function drawCart(){
   const ids=Object.keys(cart).filter(i=>cart[i]>0&&byId[i]);

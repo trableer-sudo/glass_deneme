@@ -159,12 +159,7 @@ h2{font-size:21px;letter-spacing:-.01em;margin-bottom:14px}
 #count[data-n="0"]{transform:scale(0)}
 .item .i{transition:transform .25s var(--spring)}
 .item:hover .i{transform:scale(1.12) rotate(-4deg)}
-.card{transition:transform .3s var(--ease),box-shadow .3s;animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--i,0)*45ms)}
-@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.96)}}
-.card .pic>*{transition:transform .5s var(--ease)}
 @media(hover:hover){
-  .card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(28,46,96,.2)}
-  .card:hover .pic>*{transform:scale(1.06)}
   .card:not(:hover):not(:focus-within) .add:not(:disabled){opacity:0;transform:translateY(12px)}
 }
 .grp.on .subi{animation:slide .32s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms + 60ms)}
