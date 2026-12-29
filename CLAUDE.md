@@ -8,6 +8,7 @@ www.petboxkit.com ürünleriyle yapılmış, cam menülü satış sitesi görün
 - `data.js`: mağaza verisi. Ürünler `PRODUCTS` (id, ad, fiyat, etiket, ikon, renk, foto, stok), sol menü `MENU`, ayarlar `STORE` (WhatsApp numarası, kargo eşiği), set indirimi `SET_KURAL`, fiyat süzgeci `FIYAT`, etiket adları `ETIKET`, ürün bulucu soruları `TEST`. Veri işi için yalnızca bu dosyayı oku
 - `app.js`: davranış. Bölümler sırayla: çizimler (`art`), menü ve süzme (`fits`, `draw`), sepet (`drawCart`, localStorage anahtarı `pbk-sepet`), tıklamalar (`select`), kaydırma hareketleri, kutu (`PARTS`, `paint`). Süzgeçler `flt`/`drawFilters`, favoriler `favs` (`pbk-fav`), set indirimi `setDisc`
 - `sanat.js`: gece modu (`koyu` sınıfı), saate göre ışık, yılbaşı teması (`YILBASI_BITIS`), ışıltılı cam
+- `yeni-nesil.html` + `yeni-nesil.css`: aynı veri ve kodla "sıvı cam" görünümlü ikinci sayfa (bento manşet, yüzen üst çubuk, telefonda altta çubuk). Görünüm işi için yalnızca `yeni-nesil.css`
 - `docs/shopify-kurulum.md`: Shopify'a geçişte kurulacaklar
 - `pencereler.js`: açılan pencereler: ürün detayı (`detail`), kendi setini oluştur (`kit`), ürün bulucu (`finder`), WhatsApp düğmesi, karşılaştır (`compare`), son baktıkların (`pbk-son`), hediye paketi (`pbk-hediye`), SSS ve müşteri fotoğrafları
 - `img/`: kutudan çıkan ürünlerin arka planı silinmiş görselleri
