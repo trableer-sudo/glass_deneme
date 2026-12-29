@@ -16,7 +16,7 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 - Açılır alt menüler (akordeon, aynı anda bir grup açık), seçili kategori adres çubuğunda `#Köpek/Tüy Bakımı` olarak kalır
 - Tüm ürünlerde arama, fiyata göre sıralama, tükenenler sonda
 - Cam sepet paneli; sepet tarayıcıda saklanır, 600 TL ücretsiz kargo hesabı
-- Masaüstünde menü simgelere daralır (tercih `pbk-menu` anahtarında saklanır), kapalıyken açma düğmesi hareketlidir
+- Masaüstünde menü kapalıyken yalnız simgeler görünür; açılınca içeriğin üstüne açılır, manşet ve ürünler kaymaz. Dışarı tıklayınca, Esc ile veya kategori seçince kapanır
 - Hareketler `style.css` sonundaki "Hareketler" bölümünde: sepete ekle düğmesi üstüne gelince kayarak çıkar, ürün eklenince sepet rozeti zıplar, alt menüler kayarak açılır
 - Açık hâliyle sabit duran kutu (Köpek Eğitim ve Oyun Seti); parçaya dokununca açıklama çıkar
 

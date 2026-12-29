@@ -72,15 +72,14 @@ function added(btn){
   btn.textContent='Eklendi ✓';
   clearTimeout(btn.t); btn.t=setTimeout(()=>btn.textContent=btn.dataset.label,1200);
 }
-const wide=()=>innerWidth>820, MK='pbk-menu';
+const wide=()=>innerWidth>820;
 function setSide(o){
   B.classList.toggle('open',o); $('.menu').setAttribute('aria-expanded',o);
-  if(wide()) try{localStorage.setItem(MK,o?'1':'0');}catch{}
 }
-const sidePref=()=>{try{return localStorage.getItem(MK)!=='0';}catch{return true;}};
-const shut=()=>{B.classList.remove('cart-open'); if(!wide()) B.classList.remove('open');};
-let wasWide=wide(); if(wasWide) B.classList.toggle('open',sidePref());
-addEventListener('resize',()=>{if(wide()!==wasWide){wasWide=wide(); B.classList.toggle('open',wasWide&&sidePref());}});
+// Menü içeriğin üstüne açılır; dışarı tıklayınca, Esc ile veya kategori seçince kapanır
+const shut=()=>B.classList.remove('open','cart-open');
+let wasWide=wide();
+addEventListener('resize',()=>{if(wide()!==wasWide){wasWide=wide(); B.classList.remove('open');}});
 function select(y){
   cur=find(y); $('.search').value='';
   history.replaceState(null,'',cur===MENU[0]?location.pathname+location.search:'#'+encodeURIComponent(cur.yol));
