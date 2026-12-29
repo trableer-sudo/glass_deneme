@@ -6,7 +6,7 @@ www.petboxkit.com ürünleriyle yapılmış, cam menülü satış sitesi görün
 - `index.html`: sayfa iskeleti ve kutu sahnesinin SVG'si
 - `style.css`: tüm stiller; renkler ve ölçüler `:root` içinde
 - `data.js`: mağaza verisi. Ürünler `PRODUCTS` (id, ad, fiyat, etiket, ikon, renk, foto, stok) ve sol menü `MENU` (başlık, ikon, alt menü, süzgeç `f`). Ürün, fiyat veya menü işi için yalnızca bu dosyayı oku
-- `app.js`: davranış. Bölümler sırayla: çizimler (`art`), menü ve süzme (`fits`, `draw`), sepet (`drawCart`, localStorage anahtarı `pbk-sepet`), tıklamalar (`select`), sepete uçma (`fly`), kaydırma hareketleri, kutu açılışı (`PARTS`, `paint`)
+- `app.js`: davranış. Bölümler sırayla: çizimler (`art`), menü ve süzme (`fits`, `draw`), sepet (`drawCart`, localStorage anahtarı `pbk-sepet`), tıklamalar (`select`), kaydırma hareketleri, kutu (`PARTS`, `paint`)
 - `img/`: kutudan çıkan ürünlerin arka planı silinmiş görselleri
 
 Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılır.
@@ -17,9 +17,8 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 - Tüm ürünlerde arama, fiyata göre sıralama, tükenenler sonda
 - Cam sepet paneli; sepet tarayıcıda saklanır, 600 TL ücretsiz kargo hesabı
 - Masaüstünde menü simgelere daralır (tercih `pbk-menu` anahtarında saklanır), kapalıyken açma düğmesi hareketlidir
-- Hareketler `style.css` sonundaki "Hareketler" bölümünde: sepete ekle düğmesi üstüne gelince kayarak çıkar, sepet rozeti zıplar, alt menüler kayarak açılır
-- Sepete uçma efekti
-- Sayfa kaydıkça açılan kutu (Köpek Eğitim ve Oyun Seti) ve hareketli arka plan
+- Hareketler `style.css` sonundaki "Hareketler" bölümünde: sepete ekle düğmesi üstüne gelince kayarak çıkar, ürün eklenince sepet rozeti zıplar, alt menüler kayarak açılır
+- Açık hâliyle sabit duran kutu (Köpek Eğitim ve Oyun Seti); parçaya dokununca açıklama çıkar
 
 ## Bilinmesi gerekenler
 - Fiyat ve stok 2026-12-29'da siteden elle alındı, kendiliğinden güncellenmez
@@ -33,7 +32,7 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 3. Shopify temasına çevirme: ürün, stok ve ödeme mağazadan gelsin
 
 ## Stil
-Yalnızca menü hareket eder. Ürün kartları, fotoğraflar ve manşet (kutu sahnesi) kendiliğinden hareket etmez (mağaza sahibi istedi, 2026-12-29). Kutu yalnızca kaydırınca açılır.
+Yalnızca menü hareket eder. Ürün kartları, fotoğraflar ve manşet (kutu sahnesi) kendiliğinden hareket etmez (mağaza sahibi istedi, 2026-12-29). Kutu kaydırmayla açılmaz, sepete uçma efekti yok.
 
 `style.css` başındaki `:root`: yazı #14203a, buton #1f3fd6, vurgu #ffcf3f, zemin #d9e4f7. Cam panel `.glass`, 22px köşe. Seçili menü öğesi lacivert.
 

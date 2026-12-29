@@ -43,9 +43,7 @@ function draw(){
   const list=(q?PRODUCTS.filter(p=>p.ad.toLocaleLowerCase('tr').includes(q)):inNode(cur)).slice();
   const by={oneri:0,artan:(a,b)=>a.fiyat-b.fiyat,azalan:(a,b)=>b.fiyat-a.fiyat}[sort];
   list.sort((a,b)=>(b.stok-a.stok)||(by?by(a,b):0));
-  const t0=$('#title').textContent;
   $('#title').textContent=q?`“${$('.search').value.trim()}” araması`:cur.yol.replace('/',' › ');
-  if(t0!==$('#title').textContent&&!calm.matches) $('#title').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
   $('#found').textContent=list.length?list.length+' ürün':'';
   document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.cat===cur.yol));
   grps.forEach(g=>g.classList.toggle('has',!q&&cur.yol.split('/')[0]===g.dataset.grp));
@@ -61,32 +59,13 @@ function drawCart(){
   $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${byId[i].ad}<small>${tl(byId[i].fiyat)}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||'<p class="empty">Sepetin boş. Bir ürün ekleyerek başla.</p>';
   save();
 }
-// Sepete uçma: ürün görseli kavis çizerek sepet düğmesine gider, sepet zıplar
+// Sepete ekleyince yalnızca sepet rozeti zıplar
 const toList=()=>$('#title').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function bump(){
   drawCart();
   if(calm.matches) return;
   $('#count').animate([{transform:'scale(1)'},{transform:'scale(1.7)'},{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.3,1.6,.5,1)'});
-  $('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.22) rotate(-5deg)'},{transform:'scale(.94) rotate(3deg)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
-}
-function fly(btn){
-  const set=btn.closest('[data-fly]'), src=set?set.querySelector('.scene'):btn.closest('.card')?.querySelector('.pic');
-  if(!src||calm.matches||!B.animate){bump();return;}
-  const a=src.getBoundingClientRect(), z=$('#cartBtn').getBoundingClientRect(), w=Math.min(150,a.width);
-  const x=a.left+a.width/2-w/2, y=Math.max(70,Math.min(innerHeight-w,a.top+a.height/2-w/2));
-  const el=document.createElement('div'); el.className='fly'; el.setAttribute('aria-hidden','true');
-  el.innerHTML=set?pic('kutu'):src.innerHTML;
-  el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w}px;background:${set?'#d9ad78':getComputedStyle(src).backgroundColor}`;
-  B.append(el);
-  const dx=z.left+z.width/2-x-w/2, dy=z.top+z.height/2-y-w/2, f=[];
-  const cx=dx*.25-30, cy=Math.min(dy,0)-40; // kavisin tepe noktası
-  for(let i=0;i<=16;i++){
-    const t=i/16, k=2*t*(1-t);
-    f.push({transform:`translate(${k*cx+t*t*dx}px,${k*cy+t*t*dy}px) scale(${1-.84*t}) rotate(${t*18}deg)`,opacity:t>.9?.5:1});
-  }
-  const an=el.animate(f,{duration:680,easing:'cubic-bezier(.45,.05,.6,1)',fill:'forwards'});
-  an.onfinish=an.oncancel=()=>{el.remove();bump();};
 }
 function added(btn){
   btn.dataset.label??=btn.textContent;
@@ -113,7 +92,7 @@ document.addEventListener('click',e=>{
   if(wide()&&!B.classList.contains('open')&&b.closest('#side')){setSide(true);if(b.classList.contains('head')){expand(b.closest('.grp'),true);return;}}
   if(b.classList.contains('head')){const g=b.closest('.grp');expand(g,!g.classList.contains('on'));}
   if(b.dataset.cat){select(b.dataset.cat);shut();toList();}
-  if(b.dataset.add&&byId[b.dataset.add]){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;fly(b);added(b);}
+  if(b.dataset.add&&byId[b.dataset.add]){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;bump();added(b);}
   if(b.dataset.q){const [i,d]=b.dataset.q.split(',');cart[i]=(cart[i]||0)+ +d;if(cart[i]<=0)delete cart[i];drawCart();}
 });
 function sideLabel(){const t=B.classList.contains('open')?'Menüyü kapat':'Menüyü aç',c=$('.side-close');c.setAttribute('aria-label',t);c.title=t;}
@@ -157,7 +136,7 @@ addEventListener('touchend',endSwipe); addEventListener('touchcancel',endSwipe);
 expand(grps.find(g=>g.dataset.grp===cur.yol.split('/')[0]),true);
 draw();drawCart();
 
-// Kutu açılışı: sayfa kaydıkça kapaklar açılır, parçalar sırayla çıkar
+// Kutu: açık hâliyle sabit durur, parçalara dokununca açıklama çıkar
 const IMG={stick:'img/stick.webp',ring:'img/ring.webp',ball:'img/ball.webp'}; // mağaza fotoğraflarından kesildi
 const cut=(k,w,h,a=0)=>`<image href="${IMG[k]}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" transform="rotate(${a})"/>`;
 const PARTS=[
@@ -197,12 +176,12 @@ function step(){
 }
 const span=()=>Math.max(1,unbox.offsetHeight-stage.offsetHeight);
 function track(){
-  if(calm.matches){now=goal=1;paint(1);return;}
+  now=goal=1;paint(1);return; // kutu sabit, açık hâliyle durur (mağaza sahibi istedi)
   goal=clamp((76-unbox.getBoundingClientRect().top)/span()/.85);
   if(now<0){now=goal;paint(now);} else if(!raf&&now!==goal) raf=requestAnimationFrame(step);
 }
 new IntersectionObserver(e=>stage.classList.toggle('off',!e[0].isIntersecting)).observe(stage);
-addEventListener('scroll',track,{passive:true}); addEventListener('resize',track); track();
+track();
 function choose(e){
   if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();}
   const g=e.target.closest('.part');
