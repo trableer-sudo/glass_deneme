@@ -16,20 +16,47 @@ const C=[['Tüm Ürünler','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']
 const $=s=>document.querySelector(s), B=document.body, tl=n=>n.toLocaleString('tr-TR')+' TL', cart={};
 let cat=C[0][0];
 const inCat=c=>P.filter(p=>c===C[0][0]||p[2].includes(c));
-$('#nav').innerHTML=C.map(([n,d])=>`<button class="item" type="button" data-cat="${n}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}<span class="n">${inCat(n).length}</span></button>`).join('');
+$('#nav').innerHTML=C.map(([n,d])=>`<button class="item" type="button" data-cat="${n}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}<span class="n">${inCat(n).length}</span></button>`).join('')+`<button class="item go" type="button" data-go="builder"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kendi setini oluştur</button>`;
+$('#footNav').innerHTML=C.map(([n])=>`<button type="button" data-cat="${n}">${n}</button>`).join('')+'<button type="button" data-go="builder">Kendi setini oluştur</button>';
+const FREE=600, WIDE=[0,6]; // ücretsiz kargo sınırı; tüm ürünlerde geniş kartla gösterilenler
 function draw(){
   const q=$('.search').value.trim().toLocaleLowerCase('tr');
   const list=inCat(cat).filter(p=>p[0].toLocaleLowerCase('tr').includes(q));
   $('#title').textContent=cat;
-  document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
-  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" style="background:${p[4]}">${photo(p,500)}</div><div class="body"><h3><a href="https://petboxkit.com/products/${p[5]}" target="_blank" rel="noopener">${p[0]}</a></h3><div class="price">${tl(p[1])}</div><button class="add" type="button" ${p[7]?`data-add="${P.indexOf(p)}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||'<p class="empty">Bu aramada ürün yok. Başka bir kelime dene.</p>';
+  document.querySelectorAll('#nav [data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
+  $('#grid').innerHTML=list.map(p=>`<article class="card${!q&&cat===C[0][0]&&WIDE.includes(P.indexOf(p))?' wide':''}"><div class="pic" style="background:${p[4]}">${photo(p,500)}</div><div class="body"><h3><a href="https://petboxkit.com/products/${p[5]}" target="_blank" rel="noopener">${p[0]}</a></h3><div class="price">${tl(p[1])}${p[7]&&p[1]>=FREE?'<small>Kargo ücretsiz</small>':''}</div><button class="add" type="button" ${p[7]?`data-add="${P.indexOf(p)}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||'<p class="empty">Bu aramada ürün yok. Başka bir kelime dene.</p>';
+}
+// Patili kargo çubuğu: köpek FREE çizgisine yürür, varınca konfeti patlar
+const DOG=`<svg class="dog" viewBox="0 0 64 48" aria-hidden="true"><g stroke="none"><path class="tail" d="M13 22C7 20 4 14 6 9c1-2 4-1 4 1 0 4 3 7 7 8z" fill="#a8622c"/><g fill="#a8622c"><rect class="leg b" x="16" y="28" width="6" height="16" rx="3"/><rect class="leg a" x="36" y="28" width="6" height="16" rx="3"/></g><rect x="10" y="16" width="36" height="18" rx="9" fill="#cf8544"/><g fill="#cf8544"><rect class="leg a" x="12" y="28" width="6" height="16" rx="3"/><rect class="leg b" x="40" y="28" width="6" height="16" rx="3"/></g><path d="M38 24l4-12h8v14l-6 6z" fill="#cf8544"/><circle cx="48" cy="13" r="10" fill="#cf8544"/><rect x="48" y="12" width="14" height="9" rx="4.500" fill="#f3d3ab"/><circle cx="60.500" cy="13.500" r="2.300" fill="#14203a"/><circle cx="51" cy="9.500" r="1.700" fill="#14203a"/><path d="M42 4c-5 1-7 7-5 14 1 3 5 3 6 0l2-11z" fill="#7d431a"/><path d="M39 24l9 3-1 3.500-9-3z" fill="#1f3fd6"/></g></svg>`;
+document.querySelectorAll('.track').forEach(t=>t.innerHTML=`<span class="bar"><i></i></span>${DOG}<svg class="goal" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19L20 6l15 13v16H5z" fill="#fff"/><path d="M14 35V26a6 6 0 0112 0v9" fill="currentColor"/></svg>`);
+let last=0, walkT;
+function cargo(sum){
+  const f=Math.min(1,sum/FREE), text=!sum?`${tl(FREE)} ve üzeri kargo ücretsiz.`:f===1?'Kargon ücretsiz!':`Ücretsiz kargoya <b>${tl(FREE-sum)}</b> kaldı`;
+  document.querySelectorAll('.ship').forEach(s=>s.innerHTML=text);
+  B.style.setProperty('--f',f);
+  B.classList.toggle('has',sum>0); B.classList.toggle('won',f===1);
+  if(f!==Math.min(1,last/FREE)&&!calm.matches){
+    B.classList.add('walk'); clearTimeout(walkT);
+    walkT=setTimeout(()=>{B.classList.remove('walk'); if(f===1) confetti();},900);
+  }
+  last=sum;
+}
+function confetti(){
+  const r=(B.classList.contains('cart-open')?$('.cart .goal'):$('#pill .goal')).getBoundingClientRect();
+  const col=['#ffcf3f','#ff8f5c','#1f3fd6','#e8659a','#8fdcc8'];
+  for(let i=0;i<44;i++){
+    const s=document.createElement('i'), a=-Math.PI*(.42+Math.random()*.5), v=90+Math.random()*190, x=Math.cos(a)*v, y=Math.sin(a)*v;
+    s.className='conf'; s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;background:${col[i%5]};border-radius:${i%3?2:9}px`;
+    B.append(s);
+    s.animate([{transform:'none',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${v*2}deg)`,opacity:1,offset:.4,easing:'ease-in'},{transform:`translate(${x*1.35}px,${y+260}px) rotate(${v*5}deg)`,opacity:0}],{duration:1300+Math.random()*700,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>s.remove();
+  }
 }
 function drawCart(){
   const ids=Object.keys(cart).filter(i=>cart[i]>0);
   $('#count').textContent=ids.reduce((s,i)=>s+cart[i],0);
   const sum=ids.reduce((s,i)=>s+cart[i]*P[i][1],0);
   $('#total').textContent=tl(sum);
-  $('#ship').textContent=!sum?'':sum>=600?'Kargo ücretsiz.':`Ücretsiz kargo için ${tl(600-sum)} daha ekle.`;
+  cargo(sum);
   $('#pay').disabled=!ids.length; $('#pay').style.opacity=ids.length?1:.5; $('#pay').textContent='Siparişi tamamla';
   $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${P[i][0]}<small>${tl(P[i][1])}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||'<p class="empty">Sepetin boş. Bir ürün ekleyerek başla.</p>';
 }
@@ -41,7 +68,7 @@ function bump(){
   if(!calm.matches) $('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.22) rotate(-5deg)'},{transform:'scale(.94) rotate(3deg)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
 }
 function fly(btn){
-  const set=btn.closest('[data-fly]'), src=set?set.querySelector('.scene'):btn.closest('.card')?.querySelector('.pic');
+  const set=btn.closest('[data-fly]'), src=set?set.querySelector('.scene,.kutu'):btn.closest('.card')?.querySelector('.pic');
   if(!src||calm.matches||!B.animate){bump();return;}
   const a=src.getBoundingClientRect(), z=$('#cartBtn').getBoundingClientRect(), w=Math.min(150,a.width);
   const x=a.left+a.width/2-w/2, y=Math.max(70,Math.min(innerHeight-w,a.top+a.height/2-w/2));
@@ -67,12 +94,15 @@ const shut=()=>B.classList.remove('open','cart-open');
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.cat){cat=b.dataset.cat;$('.search').value='';draw();shut();toList();}
+  if(b.dataset.go){shut();$('#'+b.dataset.go).scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});}
+  if(b.dataset.chip){chip=b.dataset.chip;drawSet();$(`[data-chip="${chip}"]`).focus({preventScroll:true});}
+  if(b.dataset.pick) toggle(+b.dataset.pick,b);
   if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;fly(b);added(b);}
   if(b.dataset.q){const [i,d]=b.dataset.q.split(',');cart[i]+=+d;drawCart();}
 });
 $('.search').oninput=()=>{draw();toList();};
 $('.menu').onclick=()=>B.classList.add('open');
-$('#cartBtn').onclick=()=>B.classList.add('cart-open');
+$('#pill').onclick=$('#cartBtn').onclick=()=>B.classList.add('cart-open');
 $('#close').onclick=$('.scrim').onclick=shut;
 $('#pay').onclick=()=>$('#pay').textContent='Örnek görünüm: ödeme bağlı değil';
 addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
@@ -103,6 +133,32 @@ function endSwipe(e){
   g=null;
 }
 addEventListener('touchend',endSwipe); addEventListener('touchcancel',endSwipe);
+// Kendi setini oluştur: stoktaki tekil ürünlerden en çok MAX tanesi kutuya girer
+const MAX=5, single=c=>P.filter(p=>p[7]&&!p[2].includes('Setler')&&p[2].includes(c)), kinds=C.slice(1).map(c=>c[0]).filter(c=>single(c).length);
+let chip=kinds[0], set=[], done=false;
+function drawSet(fresh=-1){
+  const sum=set.reduce((s,i)=>s+P[i][1],0), full=set.length===MAX;
+  $('#chips').innerHTML=kinds.map(c=>`<button type="button" data-chip="${c}" aria-pressed="${c===chip}">${c}</button>`).join('');
+  $('#tiles').innerHTML=single(chip).map(p=>{const i=P.indexOf(p), on=set.includes(i);
+    return `<button class="tile" type="button" data-pick="${i}" aria-pressed="${on}" ${full&&!on?'disabled':''}><span class="pic" style="background:${p[4]}">${photo(p,200)}</span><span class="nm">${p[0]}</span><b>${tl(p[1])}</b></button>`}).join('');
+  $('#slots').innerHTML=Array.from({length:MAX},(_,k)=>k<set.length?`<button class="slot pic${set[k]===fresh?' drop':''}" type="button" data-pick="${set[k]}" aria-label="${P[set[k]][0]}, setten çıkar" style="background:${P[set[k]][4]}">${photo(P[set[k]],200)}</button>`:'<span class="slot"></span>').join('');
+  $('#bTip').textContent=done?'Setin sepete eklendi. İstersen yeni bir set yap.':!set.length?`En fazla ${MAX} ürün seç, kutuna girsin.`:full?'Kutun doldu. Çıkarmak için ürüne dokun.':`${set.length} ürün seçtin, ${MAX-set.length} yer kaldı.`;
+  $('#bAdd').disabled=set.length<2;
+  $('#bAdd').textContent=set.length<2?'En az 2 ürün seç':`Seti sepete ekle, ${tl(sum)}`;
+}
+function toggle(i,btn){
+  const on=set.includes(i), tile=btn.classList.contains('tile'); done=false;
+  if(!on&&set.length===MAX) return;
+  set=on?set.filter(x=>x!==i):[...set,i];
+  drawSet(on?-1:i);
+  (tile&&$(`.tile[data-pick="${i}"]`)||$('#chips [aria-pressed=true]')).focus({preventScroll:true});
+}
+$('#bAdd').onclick=e=>{
+  set.forEach(i=>cart[i]=(cart[i]||0)+1); fly(e.currentTarget);
+  set=[]; done=true; drawSet();
+};
+drawSet();
+addEventListener('scroll',()=>B.classList.toggle('moved',scrollY>24),{passive:true});
 draw();drawCart();
 
 // Kutu açılışı: sayfa kaydıkça kapaklar açılır, parçalar sırayla çıkar

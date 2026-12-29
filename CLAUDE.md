@@ -16,16 +16,19 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 - Sepete uçma efekti
 - Sayfa kaydıkça açılan kutu (Köpek Eğitim ve Oyun Seti) ve hareketli arka plan
 
+- Patili kargo çubuğu (`cargo`, `confetti`): sepette ve sağ alttaki küçük panelde; sınır `FREE`
+- "Kendi setini oluştur" (`drawSet`, `toggle`): stoktaki tekil ürünlerden 2 ile `MAX` arası seçim, indirim yok
+- Üst kargo şeridi, kaydırınca dolan üst çubuk, geniş kartlar (`WIDE`), alt bölüm
+
 ## Bilinmesi gerekenler
+- Teslimat süresi, iade ve iletişim bilgisi eksik; mağaza sahibinden gelince alt bölüme eklenecek
 - Fiyat ve stok 2026-12-29'da siteden elle alındı, kendiliğinden güncellenmez
 - Ürün kartı fotoğrafları cdn.shopify.com adresinden yüklenir; yüklenmezse çizim görünür
 - Kategori grupları ve kutudaki parça açıklamaları taslaktır, mağaza sahibi onaylamadı
 - Ödeme bağlı değil, renk gibi varyant seçimi yok
 
 ## Sıradaki fikirler
-1. Patili kargo çubuğu: köpek 600 TL çizgisine yürür, varınca konfeti
-2. "Kendi setini oluştur"
-3. Shopify temasına çevirme: ürün, stok ve ödeme mağazadan gelsin
+1. Shopify temasına çevirme: ürün, stok ve ödeme mağazadan gelsin
 
 ## Çalışma kuralları
 - Türkçe ve kısa yanıt ver, kodu sohbette tekrarlama

@@ -14,6 +14,7 @@
 </aside>
 <button class="scrim" type="button" tabindex="-1" aria-label="Kapat"></button>
 <main>
+  <div class="strip"><span class="brand">PetBoxKit</span><span class="free"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>600 TL</b> üzeri kargo ücretsiz</span></span></div>
   <div class="top">
     <button class="sq glass menu" type="button" aria-label="Menüyü aç" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <input class="search glass" type="search" placeholder="Ürün ara" aria-label="Ürün ara">
@@ -33,13 +34,34 @@
       </svg></div>
     </div>
   </section>
+  <section class="builder" id="builder" data-fly aria-labelledby="bTitle">
+    <div class="kutu">
+      <div class="in" id="slots"></div>
+      <svg class="front" viewBox="0 0 300 190" aria-hidden="true"><polygon points="50,60 78,34 222,34 250,60" fill="url(#ki)" stroke="none"/><polygon points="50,60 78,34 30,8 2,32" fill="url(#kl)" stroke="#a87642" stroke-width="1"/><polygon points="250,60 222,34 270,8 298,32" fill="url(#kr)" stroke="#a87642" stroke-width="1"/></svg>
+      <svg class="front over" viewBox="0 0 300 190" aria-hidden="true"><rect x="50" y="60" width="200" height="122" rx="2" fill="url(#kf)" stroke="none"/><rect x="50" y="60" width="200" height="3" fill="#f0d0a6" stroke="none"/><text x="150" y="130" text-anchor="middle">PetBox<tspan fill="#a8420a">Kit</tspan></text></svg>
+    </div>
+    <div class="make">
+      <h2 id="bTitle">Kendi setini oluştur</h2>
+      <p id="bTip" aria-live="polite"></p>
+      <div class="chips" id="chips" role="group" aria-label="Set kategorileri"></div>
+      <div class="tiles" id="tiles"></div>
+      <button class="add" id="bAdd" type="button"></button>
+    </div>
+  </section>
   <h2 id="title">Tüm Ürünler</h2>
   <div class="grid" id="grid"></div>
+  <footer class="foot glass">
+    <div><div class="brand">PetBoxKit</div><p>Kedi ve köpekler için bakım, oyun ve gezi ürünleri.</p></div>
+    <nav id="footNav" aria-label="Alt menü"></nav>
+    <div><b>Kargo</b><p>600 TL ve üzeri siparişlerde ücretsiz.</p><a href="https://www.petboxkit.com" target="_blank" rel="noopener">petboxkit.com</a></div>
+    <!-- Teslimat süresi, iade ve iletişim bilgisi mağaza sahibinden gelince buraya eklenecek -->
+  </footer>
 </main>
+<button class="pill glass" id="pill" type="button"><span class="track"></span><span class="ship"></span></button>
 <aside class="cart glass" aria-label="Sepet">
   <header><h2>Sepetin</h2><button class="q" id="close" type="button" aria-label="Sepeti kapat">×</button></header>
   <div class="lines" id="lines"></div>
-  <p class="ship" id="ship"></p>
+  <div class="cargo"><div class="track"></div><p class="ship" aria-live="polite"></p></div>
   <div class="sum"><span>Toplam</span><span id="total"></span></div>
   <button class="add" id="pay" type="button">Siparişi tamamla</button>
 </aside>
