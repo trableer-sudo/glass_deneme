@@ -8,6 +8,9 @@ const art={
  suluk:'<path d="M38 32h24l4 12v40a6 6 0 01-6 6H40a6 6 0 01-6-6V44zM42 32V14h16v18M34 60h32"/>',
  halka:'<circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="18"/>',
  eldiven:'<path d="M32 88V58L20 44c-4-6 4-12 9-7l7 8V22c0-8 10-8 10 0v-6c0-8 10-8 10 0v6c0-7 10-7 10 0v8c0-6 9-6 9 1v30L70 88z"/>'};
+// Maskot: kutudan bakan köpek, boş ekranlarda görünür
+const MASKOT='<svg class="maskot" viewBox="0 0 120 100" aria-hidden="true"><path class="mk-kulak" d="M34 30c-10-4-16 8-10 20M86 30c10-4 16 8 10 20"/><circle class="mk-bas" cx="60" cy="42" r="26"/><circle cx="50" cy="38" r="3" class="mk-goz"/><circle cx="70" cy="38" r="3" class="mk-goz"/><ellipse cx="60" cy="48" rx="5" ry="3.5" class="mk-goz"/><path d="M54 55c3 3 9 3 12 0"/><path class="mk-kutu" d="M18 60h84l-6 36H24z"/><path d="M18 60l-8-12h40M102 60l8-12H70"/><text x="60" y="84" text-anchor="middle">PetBoxKit</text></svg>';
+const bos=t=>`<div class="bos">${MASKOT}<p>${t}</p></div>`;
 const CDN='https://cdn.shopify.com/s/files/1/0972/1462/8124/files/';
 const photo=(p,w)=>pic(p.ikon)+`<img src="${CDN+p.foto}?width=${w}" alt="${p.ad}" loading="lazy" onerror="this.remove()">`;
 const pic=k=>`<svg viewBox="0 0 100 100" style="stroke-width:3.5" aria-hidden="true">${art[k]}</svg>`;
@@ -55,10 +58,13 @@ function draw(){
   $('#found').textContent=list.length?list.length+' ürün':'';
   document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.cat===cur.yol));
   grps.forEach(g=>g.classList.toggle('has',!q&&cur.yol.split('/')[0]===g.dataset.grp));
+  dunya(q?'':cur.yol.split('/')[0]);
   drawFilters(base);
-  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" data-open="${p.id}" style="background:${p.renk}">${photo(p,500)}</div>${favBtn(p.id)}<div class="body"><h3><button class="nm" type="button" data-open="${p.id}">${p.ad}</button></h3><div class="price">${tl(p.fiyat)}</div><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||`<p class="empty">${cur===FAVNODE&&!q?'Henüz favorin yok. Beğendiğin üründeki kalbe dokun.':flt.stok||flt.fiyat.size?'Bu süzgeçlere uyan ürün yok. Süzgeçleri temizleyebilirsin.':'Bu aramada ürün yok. Başka bir kelime dene.'}</p>`;
+  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" data-open="${p.id}" style="background:${p.renk}">${photo(p,500)}</div>${favBtn(p.id)}<div class="body"><h3><button class="nm" type="button" data-open="${p.id}">${p.ad}</button></h3><div class="price">${tl(p.fiyat)}</div><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||bos(`${cur===FAVNODE&&!q?'Henüz favorin yok. Beğendiğin üründeki kalbe dokun.':flt.stok||flt.fiyat.size?'Bu süzgeçlere uyan ürün yok. Süzgeçleri temizleyebilirsin.':'Bu aramada ürün yok. Başka bir kelime dene.'}`);
   $('#favN').textContent=favs.size; $('#favN').dataset.n=favs.size;
 }
+// Kategoriye göre renk dünyası (DUNYA): arka plandaki renk lekeleri değişir
+function dunya(g){const c=DUNYA[g]; ['--b1','--b2','--b3'].forEach((k,i)=>c?B.style.setProperty(k,c[i]):B.style.removeProperty(k)); B.dataset.dunya=c?g:'';}
 const favBtn=(id,big)=>`<button class="fav${big?' big':''}" type="button" data-fav="${id}" aria-pressed="${favs.has(id)}" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>${big?'<span>Favori</span>':''}</button>`;
 function drawFilters(base){
   const n=(f)=>base.filter(f).length;
@@ -74,9 +80,12 @@ function drawCart(){
   $('#total').textContent=tl(pay);
   $('#disc').innerHTML=d.tl?`<span>Set indirimi (%${d.oran}, ${d.adet} ürün)</span><span>−${tl(d.tl)}</span>`:d.kalan&&sum?`<span>${d.kalan} farklı ürün daha ekle, %${d.sonraki} set indirimi kazan.</span>`:'';
   $('#ship').textContent=!sum?'':pay>=E?'Kargo ücretsiz.':`Ücretsiz kargo için ${tl(E-pay)} daha ekle.`;
+  const kalan=E-pay, tags=new Set(ids.flatMap(i=>byId[i].etiket));
+  const oner=kalan>0&&sum?PRODUCTS.filter(p=>p.stok&&!cart[p.id]&&p.fiyat<=kalan+250).map(p=>({p,s:p.etiket.filter(t=>tags.has(t)&&t!=='kopek'&&t!=='kedi').length-Math.abs(p.fiyat-kalan)/1000})).sort((x,y)=>y.s-x.s).slice(0,2).map(o=>o.p):[];
+  $('#oner').innerHTML=oner.length?`<p>Kargoyu bedava yapmak için bunlar tam uyar:</p>${oner.map(p=>`<div class="line"><span>${p.ad}<small>${tl(p.fiyat)}</small></span><button class="q plus" type="button" data-add="${p.id}" aria-label="${p.ad} ekle">+</button></div>`).join('')}`:'';
   $('#shipFill').style.width=Math.min(100,pay/E*100)+'%'; $('#shipFill').parentNode.hidden=!sum;
   $('#pay').disabled=!ids.length; $('#pay').style.opacity=ids.length?1:.5; $('#pay').textContent='Siparişi tamamla';
-  $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${byId[i].ad}<small>${tl(byId[i].fiyat)}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||'<p class="empty">Sepetin boş. Bir ürün ekleyerek başla.</p>';
+  $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${byId[i].ad}<small>${tl(byId[i].fiyat)}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||bos('Sepetin boş. Bir ürün ekleyerek başla.');
   save();
 }
 // Kendi setin: set olmayan farklı ürün sayısına göre indirim (SET_KURAL)

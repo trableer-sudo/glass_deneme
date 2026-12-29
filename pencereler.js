@@ -16,16 +16,41 @@ function related(p){
   return PRODUCTS.filter(x=>x!==p&&x.stok).map(x=>({x,s:x.etiket.filter(e=>t.includes(e)).length+(x.etiket.includes('set')!==p.etiket.includes('set')?0.5:0)}))
     .filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,3).map(o=>o.x);
 }
+// Galeri: ürüne "fotolar" dizisi eklenirse küçük resimler çıkar
+const fotolar=p=>p.fotolar?.length?p.fotolar:[p.foto];
+const big=(p,f)=>pic(p.ikon)+`<img src="${CDN+f}?width=900" alt="${p.ad}" onerror="this.remove()">`;
+const OLCU='<details class="olcu"><summary>Ölçü rehberi</summary><ol><li>Mezurayla boynun en kalın yerini ölç.</li><li>Tasmayla boyun arasında iki parmak sığacak kadar boşluk bırak.</li><li>İki ölçü arasında kalırsan büyük olanı seç.</li><li>Gezdirme tasmalarında köpeğinin kilosuna ve çekme gücüne bak.</li></ol></details>';
 function detail(id){
   const p=byId[id]; if(!p) return;
-  const r=related(p);
-  show(`<div class="det"><div class="dpic" style="background:${p.renk}">${photo(p,900)}</div><div class="dbody">
+  const r=related(p), fs=fotolar(p);
+  remember(p.id);
+  show(`<div class="det"><div><div class="dpic" id="dpic" style="background:${p.renk}">${big(p,fs[0])}</div>${fs.length>1?`<div class="thumbs">${fs.map((f,i)=>`<button type="button" data-gal="${p.id}|${i}" aria-label="Fotoğraf ${i+1}" style="background:${p.renk}"><img src="${CDN+f}?width=160" alt="" onerror="this.remove()"></button>`).join('')}</div>`:''}</div><div class="dbody">
     <h2>${p.ad}</h2><div class="price big">${tl(p.fiyat)}</div>
     <p class="stock ${p.stok?'ok':''}">${p.stok?'Stokta, hemen kargoya verilir':'Şu an tükendi'}</p>
     <p class="tags">${p.etiket.map(e=>`<span>${ETIKET[e]||e}</span>`).join('')}</p>
     <div class="row"><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:'disabled>Tükendi'}</button>${favBtn(p.id,1)}</div>
+    <button class="chip" type="button" data-cmp="${p.id}" aria-pressed="${cmp.has(p.id)}">Karşılaştır</button>
+    <ul class="kutu"><li>${tl(STORE.kargoEsik)} üzeri kargo ücretsiz</li><li>14 gün cayma hakkı</li><li>Hediye paketi seçeneği</li></ul>
+    ${p.etiket.includes('tasma')?OLCU:''}
     <a class="more" href="https://petboxkit.com/products/${p.id}" target="_blank" rel="noopener">Mağazada ürün sayfasını aç</a>
   </div></div>${r.length?`<h3 class="sub-h">Bununla birlikte alınanlar</h3><div class="minis">${r.map(mini).join('')}</div>`:''}`,p.ad);
+}
+
+// Son baktıkların: en fazla 8 ürün, tarayıcıda saklanır
+const SKEY='pbk-son';
+let son=(()=>{try{return (JSON.parse(localStorage.getItem(SKEY))||[]).filter(i=>byId[i]);}catch{return [];}})();
+function remember(id){son=[id,...son.filter(i=>i!==id)].slice(0,8);try{localStorage.setItem(SKEY,JSON.stringify(son));}catch{} drawSon();}
+function drawSon(){$('#son').hidden=!son.length;$('#sonList').innerHTML=son.map(i=>mini(byId[i])).join('');}
+
+// Karşılaştır: en fazla 3 ürün
+const cmp=new Set();
+function drawCmp(){const b=$('#cmpbar');b.hidden=!cmp.size;b.textContent=cmp.size>1?`${cmp.size} ürünü karşılaştır`:'Karşılaştırmak için bir ürün daha seç';b.disabled=cmp.size<2;}
+function compare(){
+  const ps=[...cmp].map(i=>byId[i]);
+  const row=(ad,f)=>`<tr><th scope="row">${ad}</th>${ps.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`;
+  show(`<h2>Karşılaştır</h2><div class="cmpwrap"><table class="cmp"><thead><tr><td></td>${ps.map(p=>`<th scope="col"><div class="mpic" style="background:${p.renk}">${photo(p,240)}</div>${p.ad}</th>`).join('')}</tr></thead><tbody>
+    ${row('Fiyat',p=>tl(p.fiyat))}${row('Stok',p=>p.stok?'Var':'Tükendi')}${row('Kimin için',p=>['kopek','kedi'].filter(e=>p.etiket.includes(e)).map(e=>ETIKET[e]).join(', ')||'-')}${row('Tür',p=>p.etiket.filter(e=>e!=='kopek'&&e!=='kedi').map(e=>ETIKET[e]||e).join(', '))}
+    ${row('',p=>`${p.stok?`<button class="add" type="button" data-add="${p.id}">Sepete ekle</button>`:''}<button class="link" type="button" data-cmp="${p.id}">Çıkar</button>`)}</tbody></table></div>`,'Karşılaştır');
 }
 
 // Kendi setini oluştur: set olmayan, stokta olan ürünlerden seçim
@@ -59,7 +84,7 @@ function finder(){
   let list=PRODUCTS.filter(p=>ok(p,1)), note='';
   if(!list.length){list=PRODUCTS.filter(p=>ok(p,0));note='<p class="lead">Bütçene tam uyan ürün bulamadım, en yakın seçenekler bunlar.</p>';}
   list.sort((a,b)=>(b.etiket.includes('set')-a.etiket.includes('set'))||(b.fiyat-a.fiyat));
-  show(`<h2>Sana önerilerimiz</h2>${note}<div class="minis">${list.slice(0,3).map(mini).join('')||'<p class="empty">Uygun ürün bulunamadı.</p>'}</div><button class="link" type="button" data-restart>Baştan başla</button>`,'Ürün bulucu sonuçları');
+  show(`<h2>Sana önerilerimiz</h2>${note}<div class="minis">${list.slice(0,3).map(mini).join('')||bos('Uygun ürün bulunamadı.')}</div><button class="link" type="button" data-restart>Baştan başla</button>`,'Ürün bulucu sonuçları');
 }
 
 // WhatsApp düğmesi
@@ -76,8 +101,23 @@ document.addEventListener('click',e=>{
   if('kit' in b.dataset){shut();kit();}
   if('find' in b.dataset){shut();ans=[];finder();}
   if(b.dataset.kpick){const i=b.dataset.kpick; kitPick.has(i)?kitPick.delete(i):kitPick.add(i); b.setAttribute('aria-pressed',kitPick.has(i)); $('#ksum').innerHTML=kitSum();}
+  if(b.dataset.gal){const [id,i]=b.dataset.gal.split('|');$('#dpic').innerHTML=big(byId[id],fotolar(byId[id])[+i]);}
+  if(b.dataset.cmp){const i=b.dataset.cmp; if(cmp.has(i)) cmp.delete(i); else if(cmp.size<3) cmp.add(i); document.querySelectorAll(`[data-cmp="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',cmp.has(i))); drawCmp(); if(b.closest('.cmp')) cmp.size>1?compare():hide();}
+  if(b.id==='cmpbar'&&cmp.size>1) compare();
   if('kitadd' in b.dataset){kitPick.forEach(i=>cart[i]=(cart[i]||0)+1); kitPick.clear(); hide(); bump(); B.classList.add('cart-open');}
   if(b.dataset.ans){ans.push(+b.dataset.ans);finder();}
   if('back' in b.dataset){ans.pop();finder();}
   if('restart' in b.dataset){ans=[];finder();}
 });
+
+// Hediye paketi ve not: tarayıcıda saklanır
+const HKEY='pbk-hediye', hd=$('#hediye'), hn=$('#hediyeNot');
+try{const h=JSON.parse(localStorage.getItem(HKEY))||{};hd.checked=!!h.on;hn.value=h.not||'';}catch{}
+const hSave=()=>{hn.hidden=!hd.checked;try{localStorage.setItem(HKEY,JSON.stringify({on:hd.checked,not:hn.value}));}catch{}};
+hd.onchange=hSave; hn.oninput=hSave; hn.hidden=!hd.checked;
+
+// SSS ve patili müşteriler
+$('#sssList').innerHTML=SSS.filter(q=>q.c).map(q=>`<details><summary>${q.s}</summary><p>${q.c}</p></details>`).join('');
+$('#musteri').hidden=!MUSTERI.length;
+$('#musteriList').innerHTML=MUSTERI.map(m=>`<figure class="mus"><img src="${CDN+m.foto}?width=400" alt="${m.ad}" loading="lazy"><figcaption><b>${m.ad}</b>${m.not?` ${m.not}`:''}</figcaption></figure>`).join('');
+drawSon(); drawCmp();

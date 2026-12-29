@@ -75,3 +75,17 @@ const TEST=[
  {s:'Kimin için bakıyorsun?',c:[{ad:'Köpeğim',f:{pet:'kopek'}},{ad:'Kedim',f:{pet:'kedi'}}]},
  {s:'Ne arıyorsun?',c:[{ad:'Oyun ve eğitim',f:{tag:['oyuncak']}},{ad:'Tüy bakımı',f:{tag:['tarak-firca']}},{ad:'Banyo ve hijyen',f:{tag:['banyo','dis']}},{ad:'Gezi ve tasma',f:{tag:['tasma','suluk']}},{ad:'Hepsi bir arada set',f:{tag:['set']}}]},
  {s:'Bütçen ne kadar?',c:[{ad:'500 TL altı',f:{max:499}},{ad:'500–1.500 TL',f:{min:500,max:1500}},{ad:'Fark etmez',f:{}}]}];
+// Kategori renk dünyaları: sol menüdeki grup adına göre arka plan renkleri (3 renk lekesi)
+const DUNYA={'Köpek':['#ff9a3d','#ff5f6d','#ffd36e'],'Kedi':['#9b6bff','#4b3bd6','#e48bd8'],'Setler ve Kutular':['#ffcf3f','#1f3fd6','#8fdcc8'],'Bakım':['#7fd1c7','#4f7bff','#c9f2e1'],'Oyuncak':['#ff7a59','#ffcf3f','#6fd3ff'],'Gezi ve Seyahat':['#6fb7ff','#3a5bd9','#b8f0ff'],'Fırsatlar':['#ff4d6d','#ffb703','#fb8500'],'Favorilerim':['#ff6b8b','#c86bff','#ffd1dc']};
+// Yılbaşı teması bu tarihten sonra kendiliğinden kapanır
+const YILBASI_BITIS='2027-01-07';
+// Sık sorulan sorular. Cevabı boş olan soru gösterilmez (mağaza bilgisi gelince doldurulur).
+const SSS=[
+ {s:'Kargo ücreti ne kadar?',c:`${STORE.kargoEsik.toLocaleString('tr-TR')} TL ve üzeri siparişlerde kargo ücretsiz. Altındaki siparişlerde kargo ücreti ödeme adımında gösterilir.`},
+ {s:'Siparişim kaç günde gelir?',c:''},
+ {s:'Ürünü iade edebilir miyim?',c:'Mesafeli satışlarda teslimattan itibaren 14 gün içinde cayma hakkın var. Ürünü kullanılmamış ve paketiyle göndermen yeterli.'},
+ {s:'Kendi setini oluştur indirimi nasıl çalışıyor?',c:'Set olmayan farklı ürünlerden '+SET_KURAL.slice().reverse().map(r=>`${r.adet} tane seçersen %${r.oran}`).join(', ')+' indirim sepette kendiliğinden uygulanır.'},
+ {s:'Hangi ürün evcil hayvanıma uygun?',c:'Sayfadaki "Sana uygun ürünü bul" testindeki 3 soruyu cevapla, sana en uygun ürünleri önerelim.'},
+ {s:'Hediye paketi yapıyor musunuz?',c:'Evet. Sepette "Hediye paketi olsun" kutusunu işaretleyip bir not yazabilirsin.'}];
+// Patili müşterilerimiz: gerçek müşteri fotoğrafları gelince {foto:'dosya.jpg', ad:'Pamuk', not:'...'} şeklinde eklenir. Boşsa bölüm görünmez.
+const MUSTERI=[];
