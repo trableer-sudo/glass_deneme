@@ -62,3 +62,16 @@ const MENU=[
   {ad:'1.000 TL Altı',f:{max:1000}},
   {ad:'Tek Başına Kargo Bedava',f:{min:600}}]}
 ];
+// Mağaza ayarları. whatsapp: başında 90 olan numara, örnek 905551112233. Boşsa düğme "numara eklenmedi" der.
+const STORE={whatsapp:'',kargoEsik:600};
+// Kendi setini oluştur: set olmayan farklı ürünlerden en az "adet" kadar seçilirse "oran" yüzde indirim (taslak oranlar)
+const SET_KURAL=[{adet:5,oran:15},{adet:3,oran:10}];
+// Fiyat süzgeci aralıkları (TL)
+const FIYAT=[{ad:'500 TL altı',min:0,max:499},{ad:'500–1.000 TL',min:500,max:1000},{ad:'1.000 TL üstü',min:1001,max:1e9}];
+// Etiketlerin ekranda görünen adları
+const ETIKET={kopek:'Köpek',kedi:'Kedi',set:'Set','bakim-seti':'Bakım seti','oyun-seti':'Oyun seti','gezi-seti':'Seyahat seti',oyuncak:'Oyuncak',top:'Top',cigneme:'Çiğneme',egitim:'Eğitim',tasma:'Tasma',suluk:'Suluk',banyo:'Banyo ve hijyen','tarak-firca':'Tarak ve fırça',makas:'Makas',dis:'Diş bakımı'};
+// Ürün bulucu soruları: her seçenek bir süzgeç parçası verir
+const TEST=[
+ {s:'Kimin için bakıyorsun?',c:[{ad:'Köpeğim',f:{pet:'kopek'}},{ad:'Kedim',f:{pet:'kedi'}}]},
+ {s:'Ne arıyorsun?',c:[{ad:'Oyun ve eğitim',f:{tag:['oyuncak']}},{ad:'Tüy bakımı',f:{tag:['tarak-firca']}},{ad:'Banyo ve hijyen',f:{tag:['banyo','dis']}},{ad:'Gezi ve tasma',f:{tag:['tasma','suluk']}},{ad:'Hepsi bir arada set',f:{tag:['set']}}]},
+ {s:'Bütçen ne kadar?',c:[{ad:'500 TL altı',f:{max:499}},{ad:'500–1.500 TL',f:{min:500,max:1500}},{ad:'Fark etmez',f:{}}]}];

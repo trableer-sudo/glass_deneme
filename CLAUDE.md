@@ -5,8 +5,9 @@ www.petboxkit.com ürünleriyle yapılmış, cam menülü satış sitesi görün
 ## Dosyalar
 - `index.html`: sayfa iskeleti ve kutu sahnesinin SVG'si
 - `style.css`: tüm stiller; renkler ve ölçüler `:root` içinde
-- `data.js`: mağaza verisi. Ürünler `PRODUCTS` (id, ad, fiyat, etiket, ikon, renk, foto, stok) ve sol menü `MENU` (başlık, ikon, alt menü, süzgeç `f`). Ürün, fiyat veya menü işi için yalnızca bu dosyayı oku
-- `app.js`: davranış. Bölümler sırayla: çizimler (`art`), menü ve süzme (`fits`, `draw`), sepet (`drawCart`, localStorage anahtarı `pbk-sepet`), tıklamalar (`select`), kaydırma hareketleri, kutu (`PARTS`, `paint`)
+- `data.js`: mağaza verisi. Ürünler `PRODUCTS` (id, ad, fiyat, etiket, ikon, renk, foto, stok), sol menü `MENU`, ayarlar `STORE` (WhatsApp numarası, kargo eşiği), set indirimi `SET_KURAL`, fiyat süzgeci `FIYAT`, etiket adları `ETIKET`, ürün bulucu soruları `TEST`. Veri işi için yalnızca bu dosyayı oku
+- `app.js`: davranış. Bölümler sırayla: çizimler (`art`), menü ve süzme (`fits`, `draw`), sepet (`drawCart`, localStorage anahtarı `pbk-sepet`), tıklamalar (`select`), kaydırma hareketleri, kutu (`PARTS`, `paint`). Süzgeçler `flt`/`drawFilters`, favoriler `favs` (`pbk-fav`), set indirimi `setDisc`
+- `pencereler.js`: açılan pencereler: ürün detayı (`detail`), kendi setini oluştur (`kit`), ürün bulucu (`finder`), WhatsApp düğmesi
 - `img/`: kutudan çıkan ürünlerin arka planı silinmiş görselleri
 
 Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılır.
@@ -15,7 +16,8 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 - Cam kategori menüsü; telefonda sağa kaydırınca açılır, sola kaydırınca kapanır
 - Açılır alt menüler (akordeon, aynı anda bir grup açık), seçili kategori adres çubuğunda `#Köpek/Tüy Bakımı` olarak kalır
 - Tüm ürünlerde arama, fiyata göre sıralama, tükenenler sonda
-- Cam sepet paneli; sepet tarayıcıda saklanır, 600 TL ücretsiz kargo hesabı
+- Cam sepet paneli; sepet tarayıcıda saklanır, ücretsiz kargo çubuğu, set indirimi satırı
+- Kendi setini oluştur, ürün bulucu test, ürün detay penceresi (birlikte alınanlar), favoriler, fiyat ve stok süzgeçleri, güven bandı, WhatsApp düğmesi
 - Masaüstünde menü kapalıyken yalnız simgeler görünür; açılınca içeriğin üstüne açılır, manşet ve ürünler kaymaz. Dışarı tıklayınca, Esc ile veya kategori seçince kapanır
 - Hareketler `style.css` sonundaki "Hareketler" bölümünde: sepete ekle düğmesi üstüne gelince kayarak çıkar, ürün eklenince sepet rozeti zıplar, alt menüler kayarak açılır
 - Açık hâliyle sabit duran kutu (Köpek Eğitim ve Oyun Seti); parçaya dokununca açıklama çıkar
@@ -25,11 +27,12 @@ Kütüphane ve derleme adımı yok. `index.html` tarayıcıda doğrudan açılı
 - Ürün kartı fotoğrafları cdn.shopify.com adresinden yüklenir; yüklenmezse çizim görünür
 - Menü başlıkları, ürün etiketleri ve kutudaki parça açıklamaları taslaktır, mağaza sahibi onaylamadı
 - Ödeme bağlı değil, renk gibi varyant seçimi yok
+- WhatsApp numarası `STORE.whatsapp` boş; set indirim oranları taslak, mağaza sahibi onaylamadı
 
 ## Sıradaki fikirler
-1. Patili kargo çubuğu: köpek 600 TL çizgisine yürür, varınca konfeti
-2. "Kendi setini oluştur"
-3. Shopify temasına çevirme: ürün, stok ve ödeme mağazadan gelsin
+1. Shopify temasına çevirme: ürün, stok ve ödeme mağazadan gelsin
+2. Shopify'da gerçek yorumlar ve müşteri fotoğrafları, taksit ve kapıda ödeme gösterimi
+3. "En çok satanlar" sıralaması (satış verisi gerekir)
 
 ## Stil
 Yalnızca menü hareket eder. Ürün kartları, fotoğraflar ve manşet (kutu sahnesi) kendiliğinden hareket etmez (mağaza sahibi istedi, 2026-12-29). Kutu kaydırmayla açılmaz, sepete uçma efekti yok.

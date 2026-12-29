@@ -17,6 +17,7 @@
   <div class="top">
     <button class="sq glass menu" type="button" aria-label="Menüyü aç" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <input class="search glass" type="search" placeholder="Ürün ara" aria-label="Ürün ara">
+    <button class="sq glass" id="favBtn" type="button" aria-label="Favorilerim"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span class="badge" id="favN" data-n="0">0</span></button>
     <button class="sq glass" id="cartBtn" type="button" aria-label="Sepeti aç"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><span class="cart-label">Sepet</span><span id="count" aria-live="polite">0</span></button>
   </div>
   <section class="unbox" id="unbox" aria-label="Köpek Eğitim ve Oyun Seti">
@@ -33,18 +34,34 @@
       </svg></div>
     </div>
   </section>
+  <section class="tools" aria-label="Alışveriş yardımcıları">
+    <button class="tool" type="button" data-kit><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg><span><b>Kendi setini oluştur</b><small id="kitNote"></small></span></button>
+    <button class="tool" type="button" data-find><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 100 12 6 6 0 000-12zM15 15l5 5"/></svg><span><b>Sana uygun ürünü bul</b><small>3 soruda öneri al</small></span></button>
+  </section>
+  <ul class="trust" aria-label="Güvenceler">
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1014-5.3M18 3v4h-4"/></svg>14 gün cayma hakkı</li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg><span id="trustShip"></span></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a6 6 0 0112 0v3M5 11h14v10H5z"/></svg>Güvenli ödeme</li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-3.8-1z"/></svg>WhatsApp'tan sorabilirsin</li>
+  </ul>
   <div class="bar"><h2 id="title">Tüm Ürünler</h2><span id="found" aria-live="polite"></span>
-    <select id="sort" class="glass" aria-label="Sırala"><option value="oneri">Önerilen</option><option value="artan">Fiyat: düşükten yükseğe</option><option value="azalan">Fiyat: yüksekten düşüğe</option></select></div>
+    <select id="sort" class="glass" aria-label="Sırala"><option value="oneri">Önerilen</option><option value="artan">Fiyat: düşükten yükseğe</option><option value="azalan">Fiyat: yüksekten düşüğe</option><option value="ad">İsme göre (A–Z)</option></select></div>
+  <div class="filters" id="filters" aria-label="Süzgeçler"></div>
   <div class="grid" id="grid"></div>
 </main>
 <aside class="cart glass" aria-label="Sepet">
   <header><h2>Sepetin</h2><button class="q" id="close" type="button" aria-label="Sepeti kapat">×</button></header>
   <div class="lines" id="lines"></div>
   <p class="ship" id="ship"></p>
+  <div class="shipbar" aria-hidden="true"><i id="shipFill"></i></div>
+  <div class="disc" id="disc"></div>
   <div class="sum"><span>Toplam</span><span id="total"></span></div>
   <button class="add" id="pay" type="button">Siparişi tamamla</button>
 </aside>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-3.8-1zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+<dialog class="dlg glass" id="dlg"></dialog>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="pencereler.js"></script>
 </body>
 </html>

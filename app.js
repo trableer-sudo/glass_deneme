@@ -19,12 +19,19 @@ const KEY='pbk-sepet';
 const load=()=>{try{const c=JSON.parse(localStorage.getItem(KEY))||{};for(const k in c) if(!byId[k]||!(c[k]>0)) delete c[k];return c;}catch{return {};}};
 let cart=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart));}catch{}};
+// Favoriler: ürün id listesi, tarayıcıda saklanır
+const FKEY='pbk-fav';
+const favs=new Set((()=>{try{return (JSON.parse(localStorage.getItem(FKEY))||[]).filter(i=>byId[i]);}catch{return [];}})());
+const saveFav=()=>{try{localStorage.setItem(FKEY,JSON.stringify([...favs]));}catch{}};
+// Süzgeçler: fiyat aralıkları (FIYAT sırası) ve yalnız stokta olanlar
+const flt={fiyat:new Set(),stok:false};
 // Menü: her başlığın ve alt başlığın bir yolu var ("Köpek/Tüy Bakımı"), adres çubuğunda #yol olarak tutulur
 MENU.forEach(m=>{m.yol=m.ad; if(m.alt){m.alt.forEach(a=>a.yol=m.ad+'/'+a.ad); m.f??={veya:m.alt.map(a=>a.f)};}});
-const fits=(p,f)=>f.veya?f.veya.some(x=>fits(p,x)):(!f.tum||f.tum.every(t=>p.etiket.includes(t)))&&(f.max==null||p.fiyat<=f.max)&&(f.min==null||p.fiyat>=f.min);
+const fits=(p,f)=>f.fav?favs.has(p.id):f.veya?f.veya.some(x=>fits(p,x)):(!f.tum||f.tum.every(t=>p.etiket.includes(t)))&&(f.max==null||p.fiyat<=f.max)&&(f.min==null||p.fiyat>=f.min);
 const inNode=n=>PRODUCTS.filter(p=>fits(p,n.f));
 MENU.forEach(m=>{if(m.alt) m.alt=m.alt.filter(a=>inNode(a).length);});
-const nodes=MENU.flatMap(m=>[m,...(m.alt||[])]);
+const FAVNODE={ad:'Favorilerim',yol:'Favorilerim',f:{fav:1}};
+const nodes=[...MENU.flatMap(m=>[m,...(m.alt||[])]),FAVNODE];
 const find=y=>nodes.find(n=>n.yol===y)||MENU[0];
 const fromHash=()=>{try{return find(decodeURIComponent(location.hash.slice(1)));}catch{return MENU[0];}};
 let cur=fromHash(), sort='oneri';
@@ -40,24 +47,44 @@ function expand(g,on){
 }
 function draw(){
   const q=$('.search').value.trim().toLocaleLowerCase('tr');
-  const list=(q?PRODUCTS.filter(p=>p.ad.toLocaleLowerCase('tr').includes(q)):inNode(cur)).slice();
-  const by={oneri:0,artan:(a,b)=>a.fiyat-b.fiyat,azalan:(a,b)=>b.fiyat-a.fiyat}[sort];
+  const base=q?PRODUCTS.filter(p=>p.ad.toLocaleLowerCase('tr').includes(q)):inNode(cur);
+  const list=base.filter(p=>(!flt.stok||p.stok)&&(!flt.fiyat.size||[...flt.fiyat].some(i=>p.fiyat>=FIYAT[i].min&&p.fiyat<=FIYAT[i].max)));
+  const by={oneri:0,artan:(a,b)=>a.fiyat-b.fiyat,azalan:(a,b)=>b.fiyat-a.fiyat,ad:(a,b)=>a.ad.localeCompare(b.ad,'tr')}[sort];
   list.sort((a,b)=>(b.stok-a.stok)||(by?by(a,b):0));
   $('#title').textContent=q?`“${$('.search').value.trim()}” araması`:cur.yol.replace('/',' › ');
   $('#found').textContent=list.length?list.length+' ürün':'';
   document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.cat===cur.yol));
   grps.forEach(g=>g.classList.toggle('has',!q&&cur.yol.split('/')[0]===g.dataset.grp));
-  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" style="background:${p.renk}">${photo(p,500)}</div><div class="body"><h3><a href="https://petboxkit.com/products/${p.id}" target="_blank" rel="noopener">${p.ad}</a></h3><div class="price">${tl(p.fiyat)}</div><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||'<p class="empty">Bu aramada ürün yok. Başka bir kelime dene.</p>';
+  drawFilters(base);
+  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" data-open="${p.id}" style="background:${p.renk}">${photo(p,500)}</div>${favBtn(p.id)}<div class="body"><h3><button class="nm" type="button" data-open="${p.id}">${p.ad}</button></h3><div class="price">${tl(p.fiyat)}</div><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||`<p class="empty">${cur===FAVNODE&&!q?'Henüz favorin yok. Beğendiğin üründeki kalbe dokun.':flt.stok||flt.fiyat.size?'Bu süzgeçlere uyan ürün yok. Süzgeçleri temizleyebilirsin.':'Bu aramada ürün yok. Başka bir kelime dene.'}</p>`;
+  $('#favN').textContent=favs.size; $('#favN').dataset.n=favs.size;
+}
+const favBtn=(id,big)=>`<button class="fav${big?' big':''}" type="button" data-fav="${id}" aria-pressed="${favs.has(id)}" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>${big?'<span>Favori</span>':''}</button>`;
+function drawFilters(base){
+  const n=(f)=>base.filter(f).length;
+  const chip=(on,attr,txt,c)=>`<button class="chip" type="button" ${attr} aria-pressed="${on}">${txt}<span class="n">${c}</span></button>`;
+  $('#filters').innerHTML=FIYAT.map((r,i)=>chip(flt.fiyat.has(i),`data-fprice="${i}"`,r.ad,n(p=>p.fiyat>=r.min&&p.fiyat<=r.max))).join('')
+    +chip(flt.stok,'data-fstock',"Stokta olanlar",n(p=>p.stok))
+    +(flt.stok||flt.fiyat.size?'<button class="chip clear" type="button" data-fclear>Süzgeçleri temizle</button>':'');
 }
 function drawCart(){
   const ids=Object.keys(cart).filter(i=>cart[i]>0&&byId[i]);
   const n=ids.reduce((s,i)=>s+cart[i],0); $('#count').textContent=n; $('#count').dataset.n=n;
-  const sum=ids.reduce((s,i)=>s+cart[i]*byId[i].fiyat,0);
-  $('#total').textContent=tl(sum);
-  $('#ship').textContent=!sum?'':sum>=600?'Kargo ücretsiz.':`Ücretsiz kargo için ${tl(600-sum)} daha ekle.`;
+  const sum=ids.reduce((s,i)=>s+cart[i]*byId[i].fiyat,0), d=setDisc(ids), pay=sum-d.tl, E=STORE.kargoEsik;
+  $('#total').textContent=tl(pay);
+  $('#disc').innerHTML=d.tl?`<span>Set indirimi (%${d.oran}, ${d.adet} ürün)</span><span>−${tl(d.tl)}</span>`:d.kalan&&sum?`<span>${d.kalan} farklı ürün daha ekle, %${d.sonraki} set indirimi kazan.</span>`:'';
+  $('#ship').textContent=!sum?'':pay>=E?'Kargo ücretsiz.':`Ücretsiz kargo için ${tl(E-pay)} daha ekle.`;
+  $('#shipFill').style.width=Math.min(100,pay/E*100)+'%'; $('#shipFill').parentNode.hidden=!sum;
   $('#pay').disabled=!ids.length; $('#pay').style.opacity=ids.length?1:.5; $('#pay').textContent='Siparişi tamamla';
   $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${byId[i].ad}<small>${tl(byId[i].fiyat)}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||'<p class="empty">Sepetin boş. Bir ürün ekleyerek başla.</p>';
   save();
+}
+// Kendi setin: set olmayan farklı ürün sayısına göre indirim (SET_KURAL)
+function setDisc(ids){
+  const el=ids.filter(i=>!byId[i].etiket.includes('set')), k=SET_KURAL.find(r=>el.length>=r.adet);
+  const low=SET_KURAL[SET_KURAL.length-1], up=SET_KURAL.filter(r=>r.adet>el.length).pop();
+  const tl0=k?Math.round(el.reduce((s,i)=>s+cart[i]*byId[i].fiyat,0)*k.oran/100):0;
+  return {tl:tl0,oran:k?.oran,adet:el.length,kalan:up?up.adet-el.length:0,sonraki:up?.oran??low.oran};
 }
 // Sepete ekleyince yalnızca sepet rozeti zıplar
 const toList=()=>$('#title').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
@@ -92,10 +119,18 @@ document.addEventListener('click',e=>{
   if(b.classList.contains('head')){const g=b.closest('.grp');expand(g,!g.classList.contains('on'));}
   if(b.dataset.cat){select(b.dataset.cat);shut();toList();}
   if(b.dataset.add&&byId[b.dataset.add]){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;bump();added(b);}
+  if(b.dataset.fav){const i=b.dataset.fav; favs.has(i)?favs.delete(i):favs.add(i); saveFav(); document.querySelectorAll(`[data-fav="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',favs.has(i))); if(cur===FAVNODE) draw(); else {$('#favN').textContent=favs.size;$('#favN').dataset.n=favs.size;}}
+  if(b.dataset.fprice){const i=+b.dataset.fprice; flt.fiyat.has(i)?flt.fiyat.delete(i):flt.fiyat.add(i); draw();}
+  if('fstock' in b.dataset){flt.stok=!flt.stok; draw();}
+  if('fclear' in b.dataset){flt.fiyat.clear(); flt.stok=false; draw();}
+  if(b.id==='favBtn'){select(FAVNODE.yol);shut();toList();}
   if(b.dataset.q){const [i,d]=b.dataset.q.split(',');cart[i]=(cart[i]||0)+ +d;if(cart[i]<=0)delete cart[i];drawCart();}
 });
 function sideLabel(){const t=B.classList.contains('open')?'Menüyü kapat':'Menüyü aç',c=$('.side-close');c.setAttribute('aria-label',t);c.title=t;}
 new MutationObserver(sideLabel).observe(B,{attributes:true,attributeFilter:['class']});sideLabel();
+$('#trustShip').textContent=tl(STORE.kargoEsik)+' üzeri ücretsiz kargo';
+$('#kitNote').textContent=SET_KURAL.slice().reverse().map(r=>r.adet+' ürüne %'+r.oran).join(', ')+' indirim';
+addEventListener('storage',e=>{if(e.key===FKEY){favs.clear();try{(JSON.parse(e.newValue)||[]).forEach(i=>byId[i]&&favs.add(i));}catch{} draw();}});
 addEventListener('hashchange',()=>{cur=fromHash();draw();});
 addEventListener('storage',e=>{if(e.key===KEY){cart=load();drawCart();}}); // başka sekmede değişirse
 $('#sort').onchange=e=>{sort=e.target.value;draw();};
