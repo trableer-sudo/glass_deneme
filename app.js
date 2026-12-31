@@ -8,70 +8,143 @@ const art={
  suluk:'<path d="M38 32h24l4 12v40a6 6 0 01-6 6H40a6 6 0 01-6-6V44zM42 32V14h16v18M34 60h32"/>',
  halka:'<circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="18"/>',
  eldiven:'<path d="M32 88V58L20 44c-4-6 4-12 9-7l7 8V22c0-8 10-8 10 0v-6c0-8 10-8 10 0v6c0-7 10-7 10 0v8c0-6 9-6 9 1v30L70 88z"/>'};
+// Maskot: kutudan bakan köpek, boş ekranlarda görünür
+const MASKOT='<svg class="maskot" viewBox="0 0 120 100" aria-hidden="true"><path class="mk-kulak" d="M34 30c-10-4-16 8-10 20M86 30c10-4 16 8 10 20"/><circle class="mk-bas" cx="60" cy="42" r="26"/><circle cx="50" cy="38" r="3" class="mk-goz"/><circle cx="70" cy="38" r="3" class="mk-goz"/><ellipse cx="60" cy="48" rx="5" ry="3.5" class="mk-goz"/><path d="M54 55c3 3 9 3 12 0"/><path class="mk-kutu" d="M18 60h84l-6 36H24z"/><path d="M18 60l-8-12h40M102 60l8-12H70"/><text x="60" y="84" text-anchor="middle">PetBoxKit</text></svg>';
+const bos=t=>`<div class="bos">${MASKOT}<p>${t}</p></div>`;
 const CDN='https://cdn.shopify.com/s/files/1/0972/1462/8124/files/';
-const photo=(p,w)=>pic(p[3])+`<img src="${CDN+p[6]}?width=${w}" alt="${p[0]}" loading="lazy" onerror="this.remove()">`;
+const photo=(p,w)=>pic(p.ikon)+`<img src="${CDN+p.foto}?width=${w}" alt="${p.ad}" loading="lazy" onerror="this.remove()">`;
 const pic=k=>`<svg viewBox="0 0 100 100" style="stroke-width:3.5" aria-hidden="true">${art[k]}</svg>`;
-const P=[["Premium 7 Parçalı Kedi ve Köpek Bakım Seti", 2700, ["Setler"], "kutu", "#ffe08a", "premium-7-parcali-kedi-ve-kopek-bakim-seti", "Gemini_Generated_Image_c7e5084597b2ba55.jpg", 1], ["Premium Köpek Eğitim ve Oyun Seti", 1599, ["Setler", "Oyuncak"], "top", "#bfe9dc", "premium-kopek-egitim-ve-oyun-seti", "Premium_Evcil_Hayvan_Oyun_Seti_1_7b94945d-9806-480c-b308-3e0e7c61dca1.png", 1], ["360 İkili Otomatik Köpek Gezdirme Tasması", 2460, ["Tasma ve Gezdirme"], "tasma", "#d3dcfd", "360-ikili-otomatik-kopek-gezdirme-tasmasi", "Ikidosticintektasma-3.png", 1], ["5 Parça Kedi ve Köpek Banyo, Tüy Bakım ve Tarama Seti", 695, ["Setler"], "kutu", "#ffcbb5", "5-parca-kedi-ve-kopek-banyo-tuy-bakim-ve-tarama-seti", "5_parca_bakim_seti.png", 1], ["3'lü Bakım Fırçası Seti", 240, ["Setler", "Tüy Bakımı"], "firca", "#f9d6e0", "3lu-bakim-fircasi-seti", "EleganSiyahBakimAletleriDuzeni.png", 1], ["Rainbow Play – 3'lü Premium Oyun Topu Seti", 450, ["Setler", "Oyuncak"], "top", "#d5efbc", "rainbow-play-3-lu-premium-oyun-topu-seti", "PetBoxKitRainbowPlayGokkusagiToplari.png", 1], ["Kedi ve Köpek Tıraş Makası Seti – 4 Makas, Metal Tarak ve Özel Çanta", 4499, ["Setler", "Tüy Bakımı"], "makas", "#ffe08a", "kedi-ve-kopek-tiras-makasi-seti-4-makas-metal-tarak-ve-ozel-canta", "Gokkusagi_ve_Siyah_Kuafor_Setleri.png", 1], ["Portatif Seyahat Suluğu", 779, ["Tasma ve Gezdirme"], "suluk", "#bfe9dc", "portatif-seyahat-sulugu", "Gemini_Generated_Image_d60d38ac8acbf2d8_1.jpg", 1], ["LED Işıklı Kedi ve Köpek Tırnak Makası", 895, ["Banyo ve Hijyen"], "makas", "#d3dcfd", "led-isikli-kedi-ve-kopek-tirnak-makasi", "Gemini_Generated_Image_d867800a9def9f0d.jpg", 1], ["Çift Başlıklı Kedi ve Köpek Diş Fırçası", 189, ["Banyo ve Hijyen"], "firca", "#ffcbb5", "cift-baslikli-kedi-ve-kopek-dis-fircasi", "Krem_zeminde_mavi_pet_dis_fircasi-1.png", 1], ["Kedi Köpek Kıtık Açıcı Tarak", 210, ["Tüy Bakımı"], "tarak", "#f9d6e0", "kedi-kopek-kitik-acici-tarak", "Mavi_Sapli_Metal_Tuy_Taragi.png", 1], ["Active Stick – Premium Eğitim ve Çiğneme Oyuncağı", 650, ["Oyuncak"], "top", "#d5efbc", "active-stick-kopek-egitim-cigneme-oyuncagi", "RenkliKopekEgitimOyuncagiveEvcilDostlar_1.png", 1], ["Chew Ring – Premium Dokulu Çiğneme Halkası", 629, ["Oyuncak"], "halka", "#ffe08a", "chew-ring-premium-dokulu-cigneme-halkasi", "KahverengiDokuluKopekCignemeHalkasi.png", 1], ["Kedi ve Köpek Kıtık Açıcı", 759, ["Tüy Bakımı"], "tarak", "#bfe9dc", "kedi-ve-kopek-kitik-acici", "Yesil_evcil_hayvan_tuy_acma_taragi-2.png", 1], ["Kendini Temizleyen Kedi ve Köpek Tüy Tarağı", 589, ["Tüy Bakımı"], "firca", "#d3dcfd", "kendini-temizleyen-kedi-ve-kopek-tuy-taragi", "Pistachio_Yesili_PetBoxKit_Tuy_Fircasi-4.png", 1], ["Ölü Tüy Toplayıcı Bakım Fırçası", 350, ["Tüy Bakımı"], "firca", "#ffcbb5", "olu-tuy-toplayici-bakim-fircasi", "Gemini_Generated_Image_6e3je66e3je66e3j_1_6f4f0bc9-d7ea-44f7-9a88-0ddcce64dab7.jpg", 1], ["Pire Tasması", 366, ["Tasma ve Gezdirme"], "halka", "#f9d6e0", "pire-tasmasi", "Gemini_Generated_Image_9933ce3a69aface0_2.jpg", 1], ["Şampuan Hazneli Silikon Kedi ve Köpek Banyo Fırçası", 179, ["Banyo ve Hijyen"], "firca", "#d5efbc", "sampuan-hazneli-silikon-kedi-kopek-banyo-fircasi", "GulumseyenTurkuazSilikonFirca.png", 1], ["Tüy Toplama Eldiveni", 190, ["Tüy Bakımı"], "eldiven", "#ffe08a", "kedi-kopek-tuy-toplama-eldiveni", "Siyah_Pet_Tuyu_Temizleme_Eldiveni.png", 1], ["Bakım Seti", 1799, ["Setler"], "kutu", "#bfe9dc", "bakim-seti", "PetBoxKit_Premium_Evcil_Hayvan_Bakim_Seti.png", 0], ["İlk Yardım Seti", 1299, ["Setler"], "kutu", "#d3dcfd", "tirnak-bakim-seti", "aidkit.png", 0], ["Kıtık Açıcı Fırça", 599, ["Tüy Bakımı"], "firca", "#ffcbb5", "kedi-kopek-kitik-acici-firca", "Yesil_Turuncu_Evcil_Hayvan_Taragi.png", 0], ["Premium Paslanmaz Çelik Kedi ve Köpek Tarağı", 349, ["Tüy Bakımı"], "tarak", "#f9d6e0", "metal-bakim-taragi", "Sade_Metalik_Tuy_Bakim_Taragi.png", 0], ["Seyahat Seti", 1499, ["Setler"], "kutu", "#d5efbc", "kitik-acici-set", "Premium_Yesil_Evcil_Hayvan_Bakim_Seti-5.png", 0], ["Tarama Seti", 1199, ["Setler"], "tarak", "#ffe08a", "tarak-seti", "PetBoxKit_Evcil_Bakim_Seti.png", 0]];
-const C=[['Tüm Ürünler','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['Setler','M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10'],['Tüy Bakımı','M4 7h16v4H4zM6 11v7M10 11v7M14 11v7M18 11v7'],['Banyo ve Hijyen','M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z'],['Oyuncak','M12 3a9 9 0 100 18 9 9 0 000-18zM5 7c5 2 5 8 0 10M19 7c-5 2-5 8 0 10'],['Tasma ve Gezdirme','M12 4a7 7 0 100 14 7 7 0 000-14zM12 18v3']];
-const $=s=>document.querySelector(s), B=document.body, tl=n=>n.toLocaleString('tr-TR')+' TL', cart={};
-let cat=C[0][0];
-const inCat=c=>P.filter(p=>c===C[0][0]||p[2].includes(c));
-$('#nav').innerHTML=C.map(([n,d])=>`<button class="item" type="button" data-cat="${n}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}<span class="n">${inCat(n).length}</span></button>`).join('');
+const ico=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const $=s=>document.querySelector(s), B=document.body, tl=n=>n.toLocaleString('tr-TR')+' TL';
+const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+// Sepet tarayıcıda saklanır (ürün id'si → adet); silinen ürünler sessizce düşer
+const KEY='pbk-sepet';
+const load=()=>{try{const c=JSON.parse(localStorage.getItem(KEY))||{};for(const k in c) if(!byId[k]||!(c[k]>0)) delete c[k];return c;}catch{return {};}};
+let cart=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart));}catch{}};
+// Favoriler: ürün id listesi, tarayıcıda saklanır
+const FKEY='pbk-fav';
+const favs=new Set((()=>{try{return (JSON.parse(localStorage.getItem(FKEY))||[]).filter(i=>byId[i]);}catch{return [];}})());
+const saveFav=()=>{try{localStorage.setItem(FKEY,JSON.stringify([...favs]));}catch{}};
+// Süzgeçler: fiyat aralıkları (FIYAT sırası) ve yalnız stokta olanlar
+const flt={fiyat:new Set(),stok:false};
+// Menü: her başlığın ve alt başlığın bir yolu var ("Köpek/Tüy Bakımı"), adres çubuğunda #yol olarak tutulur
+MENU.forEach(m=>{m.yol=m.ad; if(m.alt){m.alt.forEach(a=>a.yol=m.ad+'/'+a.ad); m.f??={veya:m.alt.map(a=>a.f)};}});
+const fits=(p,f)=>f.fav?favs.has(p.id):f.veya?f.veya.some(x=>fits(p,x)):(!f.tum||f.tum.every(t=>p.etiket.includes(t)))&&(f.max==null||p.fiyat<=f.max)&&(f.min==null||p.fiyat>=f.min);
+const inNode=n=>PRODUCTS.filter(p=>fits(p,n.f));
+MENU.forEach(m=>{if(m.alt) m.alt=m.alt.filter(a=>inNode(a).length);});
+const FAVNODE={ad:'Favorilerim',yol:'Favorilerim',f:{fav:1}};
+const nodes=[...MENU.flatMap(m=>[m,...(m.alt||[])]),FAVNODE];
+const find=y=>nodes.find(n=>n.yol===y)||MENU[0];
+const fromHash=()=>{try{return find(decodeURIComponent(location.hash.slice(1)));}catch{return MENU[0];}};
+let cur=fromHash(), sort='oneri';
+const chev='<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+$('#nav').innerHTML=MENU.map((m,i)=>!m.alt?`<button class="item" type="button" title="${m.ad}" data-cat="${m.yol}">${ico(m.ikon)}${m.ad}<span class="n">${inNode(m).length}</span></button>`:
+ `<div class="grp" data-grp="${m.yol}"><button class="item head" type="button" title="${m.ad}" aria-expanded="false" aria-controls="sub${i}">${ico(m.ikon)}${m.ad}${chev}</button>`+
+ `<div class="sub" id="sub${i}"><div>${[{ad:'Tümünü gör',yol:m.yol,f:m.f},...m.alt].map(a=>`<button class="item subi" type="button" data-cat="${a.yol}">${a.ad}<span class="n">${inNode(a).length}</span></button>`).join('')}</div></div></div>`).join('');
+const grps=[...document.querySelectorAll('.grp')];
+[...$('#nav').children].forEach((e,i)=>e.style.setProperty('--i',i));
+document.querySelectorAll('.sub>div').forEach(d=>[...d.children].forEach((e,i)=>e.style.setProperty('--i',i)));
+function expand(g,on){
+  grps.forEach(x=>{const o=x===g?on:false; x.classList.toggle('on',o); x.querySelector('.head').setAttribute('aria-expanded',o);});
+}
 function draw(){
   const q=$('.search').value.trim().toLocaleLowerCase('tr');
-  const list=inCat(cat).filter(p=>p[0].toLocaleLowerCase('tr').includes(q));
-  $('#title').textContent=cat;
-  document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
-  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" style="background:${p[4]}">${photo(p,500)}</div><div class="body"><h3><a href="https://petboxkit.com/products/${p[5]}" target="_blank" rel="noopener">${p[0]}</a></h3><div class="price">${tl(p[1])}</div><button class="add" type="button" ${p[7]?`data-add="${P.indexOf(p)}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||'<p class="empty">Bu aramada ürün yok. Başka bir kelime dene.</p>';
+  const base=q?PRODUCTS.filter(p=>p.ad.toLocaleLowerCase('tr').includes(q)):inNode(cur);
+  const list=base.filter(p=>(!flt.stok||p.stok)&&(!flt.fiyat.size||[...flt.fiyat].some(i=>p.fiyat>=FIYAT[i].min&&p.fiyat<=FIYAT[i].max)));
+  const by={oneri:0,artan:(a,b)=>a.fiyat-b.fiyat,azalan:(a,b)=>b.fiyat-a.fiyat,ad:(a,b)=>a.ad.localeCompare(b.ad,'tr')}[sort];
+  list.sort((a,b)=>(b.stok-a.stok)||(by?by(a,b):0));
+  $('#title').textContent=q?`“${$('.search').value.trim()}” araması`:cur.yol.replace('/',' › ');
+  $('#found').textContent=list.length?list.length+' ürün':'';
+  document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.cat===cur.yol));
+  grps.forEach(g=>g.classList.toggle('has',!q&&cur.yol.split('/')[0]===g.dataset.grp));
+  dunya(q?'':cur.yol.split('/')[0]);
+  drawFilters(base);
+  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic" data-open="${p.id}" style="background:${p.renk}">${photo(p,500)}</div>${favBtn(p.id)}<div class="body"><h3><button class="nm" type="button" data-open="${p.id}">${p.ad}</button></h3><div class="price">${tl(p.fiyat)}</div><button class="add" type="button" ${p.stok?`data-add="${p.id}">Sepete ekle`:"disabled>Tükendi"}</button></div></article>`).join('')||bos(`${cur===FAVNODE&&!q?'Henüz favorin yok. Beğendiğin üründeki kalbe dokun.':flt.stok||flt.fiyat.size?'Bu süzgeçlere uyan ürün yok. Süzgeçleri temizleyebilirsin.':'Bu aramada ürün yok. Başka bir kelime dene.'}`);
+  $('#favN').textContent=favs.size; $('#favN').dataset.n=favs.size;
+}
+// Kategoriye göre renk dünyası (DUNYA): arka plandaki renk lekeleri değişir
+function dunya(g){const c=DUNYA[g]; ['--b1','--b2','--b3'].forEach((k,i)=>c?B.style.setProperty(k,c[i]):B.style.removeProperty(k)); B.dataset.dunya=c?g:'';}
+const favBtn=(id,big)=>`<button class="fav${big?' big':''}" type="button" data-fav="${id}" aria-pressed="${favs.has(id)}" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>${big?'<span>Favori</span>':''}</button>`;
+function drawFilters(base){
+  const n=(f)=>base.filter(f).length;
+  const chip=(on,attr,txt,c)=>`<button class="chip" type="button" ${attr} aria-pressed="${on}">${txt}<span class="n">${c}</span></button>`;
+  $('#filters').innerHTML=FIYAT.map((r,i)=>chip(flt.fiyat.has(i),`data-fprice="${i}"`,r.ad,n(p=>p.fiyat>=r.min&&p.fiyat<=r.max))).join('')
+    +chip(flt.stok,'data-fstock',"Stokta olanlar",n(p=>p.stok))
+    +(flt.stok||flt.fiyat.size?'<button class="chip clear" type="button" data-fclear>Süzgeçleri temizle</button>':'');
 }
 function drawCart(){
-  const ids=Object.keys(cart).filter(i=>cart[i]>0);
-  $('#count').textContent=ids.reduce((s,i)=>s+cart[i],0);
-  const sum=ids.reduce((s,i)=>s+cart[i]*P[i][1],0);
-  $('#total').textContent=tl(sum);
-  $('#ship').textContent=!sum?'':sum>=600?'Kargo ücretsiz.':`Ücretsiz kargo için ${tl(600-sum)} daha ekle.`;
+  const ids=Object.keys(cart).filter(i=>cart[i]>0&&byId[i]);
+  const n=ids.reduce((s,i)=>s+cart[i],0); $('#count').textContent=n; $('#count').dataset.n=n;
+  const sum=ids.reduce((s,i)=>s+cart[i]*byId[i].fiyat,0), d=setDisc(ids), pay=sum-d.tl, E=STORE.kargoEsik;
+  $('#total').textContent=tl(pay);
+  $('#disc').innerHTML=d.tl?`<span>Set indirimi (%${d.oran}, ${d.adet} ürün)</span><span>−${tl(d.tl)}</span>`:d.kalan&&sum?`<span>${d.kalan} farklı ürün daha ekle, %${d.sonraki} set indirimi kazan.</span>`:'';
+  $('#ship').textContent=!sum?'':pay>=E?'Kargo ücretsiz.':`Ücretsiz kargo için ${tl(E-pay)} daha ekle.`;
+  const kalan=E-pay, tags=new Set(ids.flatMap(i=>byId[i].etiket));
+  const oner=kalan>0&&sum?PRODUCTS.filter(p=>p.stok&&!cart[p.id]&&p.fiyat<=kalan+250).map(p=>({p,s:p.etiket.filter(t=>tags.has(t)&&t!=='kopek'&&t!=='kedi').length-Math.abs(p.fiyat-kalan)/1000})).sort((x,y)=>y.s-x.s).slice(0,2).map(o=>o.p):[];
+  $('#oner').innerHTML=oner.length?`<p>Kargoyu bedava yapmak için bunlar tam uyar:</p>${oner.map(p=>`<div class="line"><span>${p.ad}<small>${tl(p.fiyat)}</small></span><button class="q plus" type="button" data-add="${p.id}" aria-label="${p.ad} ekle">+</button></div>`).join('')}`:'';
+  $('#shipFill').style.width=Math.min(100,pay/E*100)+'%'; $('#shipFill').parentNode.hidden=!sum;
   $('#pay').disabled=!ids.length; $('#pay').style.opacity=ids.length?1:.5; $('#pay').textContent='Siparişi tamamla';
-  $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${P[i][0]}<small>${tl(P[i][1])}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||'<p class="empty">Sepetin boş. Bir ürün ekleyerek başla.</p>';
+  $('#lines').innerHTML=ids.map(i=>`<div class="line"><span>${byId[i].ad}<small>${tl(byId[i].fiyat)}</small></span><button class="q" type="button" data-q="${i},-1" aria-label="Azalt">−</button><b>${cart[i]}</b><button class="q" type="button" data-q="${i},1" aria-label="Artır">+</button></div>`).join('')||bos('Sepetin boş. Bir ürün ekleyerek başla.');
+  save();
 }
-// Sepete uçma: ürün görseli kavis çizerek sepet düğmesine gider, sepet zıplar
+// Kendi setin: set olmayan farklı ürün sayısına göre indirim (SET_KURAL)
+function setDisc(ids){
+  const el=ids.filter(i=>!byId[i].etiket.includes('set')), k=SET_KURAL.find(r=>el.length>=r.adet);
+  const low=SET_KURAL[SET_KURAL.length-1], up=SET_KURAL.filter(r=>r.adet>el.length).pop();
+  const tl0=k?Math.round(el.reduce((s,i)=>s+cart[i]*byId[i].fiyat,0)*k.oran/100):0;
+  return {tl:tl0,oran:k?.oran,adet:el.length,kalan:up?up.adet-el.length:0,sonraki:up?.oran??low.oran};
+}
+// Sepete ekleyince yalnızca sepet rozeti zıplar
 const toList=()=>$('#title').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function bump(){
   drawCart();
-  if(!calm.matches) $('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.22) rotate(-5deg)'},{transform:'scale(.94) rotate(3deg)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
-}
-function fly(btn){
-  const set=btn.closest('[data-fly]'), src=set?set.querySelector('.scene'):btn.closest('.card')?.querySelector('.pic');
-  if(!src||calm.matches||!B.animate){bump();return;}
-  const a=src.getBoundingClientRect(), z=$('#cartBtn').getBoundingClientRect(), w=Math.min(150,a.width);
-  const x=a.left+a.width/2-w/2, y=Math.max(70,Math.min(innerHeight-w,a.top+a.height/2-w/2));
-  const el=document.createElement('div'); el.className='fly'; el.setAttribute('aria-hidden','true');
-  el.innerHTML=set?pic('kutu'):src.innerHTML;
-  el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w}px;background:${set?'#d9ad78':getComputedStyle(src).backgroundColor}`;
-  B.append(el);
-  const dx=z.left+z.width/2-x-w/2, dy=z.top+z.height/2-y-w/2, f=[];
-  const cx=dx*.25-30, cy=Math.min(dy,0)-40; // kavisin tepe noktası
-  for(let i=0;i<=16;i++){
-    const t=i/16, k=2*t*(1-t);
-    f.push({transform:`translate(${k*cx+t*t*dx}px,${k*cy+t*t*dy}px) scale(${1-.84*t}) rotate(${t*18}deg)`,opacity:t>.9?.5:1});
-  }
-  const an=el.animate(f,{duration:680,easing:'cubic-bezier(.45,.05,.6,1)',fill:'forwards'});
-  an.onfinish=an.oncancel=()=>{el.remove();bump();};
+  if(calm.matches) return;
+  $('#count').animate([{transform:'scale(1)'},{transform:'scale(1.7)'},{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.3,1.6,.5,1)'});
 }
 function added(btn){
   btn.dataset.label??=btn.textContent;
   btn.textContent='Eklendi ✓';
   clearTimeout(btn.t); btn.t=setTimeout(()=>btn.textContent=btn.dataset.label,1200);
 }
+const wide=()=>innerWidth>820;
+function setSide(o){
+  B.classList.toggle('open',o); $('.menu').setAttribute('aria-expanded',o);
+}
+// Menü içeriğin üstüne açılır; dışarı tıklayınca, Esc ile veya kategori seçince kapanır
 const shut=()=>B.classList.remove('open','cart-open');
+let wasWide=wide();
+addEventListener('resize',()=>{if(wide()!==wasWide){wasWide=wide(); B.classList.remove('open');}});
+function select(y){
+  cur=find(y); $('.search').value='';
+  history.replaceState(null,'',cur===MENU[0]?location.pathname+location.search:'#'+encodeURIComponent(cur.yol));
+  draw();
+}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.cat){cat=b.dataset.cat;$('.search').value='';draw();shut();toList();}
-  if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;fly(b);added(b);}
-  if(b.dataset.q){const [i,d]=b.dataset.q.split(',');cart[i]+=+d;drawCart();}
+  if(b.classList.contains('side-close')){setSide(wide()&&!B.classList.contains('open'));return;}
+  if(wide()&&!B.classList.contains('open')&&b.closest('#side')){setSide(true);if(b.classList.contains('head')){expand(b.closest('.grp'),true);return;}}
+  if(b.classList.contains('head')){const g=b.closest('.grp');expand(g,!g.classList.contains('on'));}
+  if(b.dataset.cat){select(b.dataset.cat);shut();toList();}
+  if(b.dataset.add&&byId[b.dataset.add]){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;bump();added(b);}
+  if(b.dataset.fav){const i=b.dataset.fav; favs.has(i)?favs.delete(i):favs.add(i); saveFav(); document.querySelectorAll(`[data-fav="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',favs.has(i))); if(cur===FAVNODE) draw(); else {$('#favN').textContent=favs.size;$('#favN').dataset.n=favs.size;}}
+  if(b.dataset.fprice){const i=+b.dataset.fprice; flt.fiyat.has(i)?flt.fiyat.delete(i):flt.fiyat.add(i); draw();}
+  if('fstock' in b.dataset){flt.stok=!flt.stok; draw();}
+  if('fclear' in b.dataset){flt.fiyat.clear(); flt.stok=false; draw();}
+  if(b.id==='favBtn'){select(FAVNODE.yol);shut();toList();}
+  if(b.dataset.q){const [i,d]=b.dataset.q.split(',');cart[i]=(cart[i]||0)+ +d;if(cart[i]<=0)delete cart[i];drawCart();}
 });
+function sideLabel(){const t=B.classList.contains('open')?'Menüyü kapat':'Menüyü aç',c=$('.side-close');c.setAttribute('aria-label',t);c.title=t;}
+new MutationObserver(sideLabel).observe(B,{attributes:true,attributeFilter:['class']});sideLabel();
+$('#trustShip').textContent=tl(STORE.kargoEsik)+' üzeri ücretsiz kargo';
+$('#kitNote').textContent=SET_KURAL.slice().reverse().map(r=>r.adet+' ürüne %'+r.oran).join(', ')+' indirim';
+addEventListener('storage',e=>{if(e.key===FKEY){favs.clear();try{(JSON.parse(e.newValue)||[]).forEach(i=>byId[i]&&favs.add(i));}catch{} draw();}});
+addEventListener('hashchange',()=>{cur=fromHash();draw();});
+addEventListener('storage',e=>{if(e.key===KEY){cart=load();drawCart();}}); // başka sekmede değişirse
+$('#sort').onchange=e=>{sort=e.target.value;draw();};
 $('.search').oninput=()=>{draw();toList();};
-$('.menu').onclick=()=>B.classList.add('open');
+$('.menu').onclick=()=>setSide(!wide()||!B.classList.contains('open'));
 $('#cartBtn').onclick=()=>B.classList.add('cart-open');
 $('#close').onclick=$('.scrim').onclick=shut;
 $('#pay').onclick=()=>$('#pay').textContent='Örnek görünüm: ödeme bağlı değil';
@@ -103,9 +176,10 @@ function endSwipe(e){
   g=null;
 }
 addEventListener('touchend',endSwipe); addEventListener('touchcancel',endSwipe);
+expand(grps.find(g=>g.dataset.grp===cur.yol.split('/')[0]),true);
 draw();drawCart();
 
-// Kutu açılışı: sayfa kaydıkça kapaklar açılır, parçalar sırayla çıkar
+// Kutu: açık hâliyle sabit durur, parçalara dokununca açıklama çıkar
 const IMG={stick:'img/stick.webp',ring:'img/ring.webp',ball:'img/ball.webp'}; // mağaza fotoğraflarından kesildi
 const cut=(k,w,h,a=0)=>`<image href="${IMG[k]}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" transform="rotate(${a})"/>`;
 const PARTS=[
@@ -145,12 +219,12 @@ function step(){
 }
 const span=()=>Math.max(1,unbox.offsetHeight-stage.offsetHeight);
 function track(){
-  if(calm.matches){now=goal=1;paint(1);return;}
+  now=goal=1;paint(1);return; // kutu sabit, açık hâliyle durur (mağaza sahibi istedi)
   goal=clamp((76-unbox.getBoundingClientRect().top)/span()/.85);
   if(now<0){now=goal;paint(now);} else if(!raf&&now!==goal) raf=requestAnimationFrame(step);
 }
 new IntersectionObserver(e=>stage.classList.toggle('off',!e[0].isIntersecting)).observe(stage);
-addEventListener('scroll',track,{passive:true}); addEventListener('resize',track); track();
+track();
 function choose(e){
   if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();}
   const g=e.target.closest('.part');
